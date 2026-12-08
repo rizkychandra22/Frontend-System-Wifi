@@ -1,72 +1,65 @@
-# 💻 WiFi Payment & Employee Attendance Dashboard
+# Sistem WiFi & Presensi — Frontend React
 
-![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-B73BFE?style=for-the-badge&logo=vite&logoColor=FFD62E)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
-![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-000000?style=for-the-badge&logo=shadcnui&logoColor=white)
+Single-page dashboard untuk sistem pembayaran WiFi dan presensi karyawan. Dibangun dengan React, TypeScript, Vite, React Router, dan TanStack Query. Project memiliki skrip Turbo untuk orkestrasi build/lint; server development tetap dijalankan langsung dengan Vite.
 
-Modern Frontend Dashboard built with **React**, **TypeScript**, and **Vite** to serve as the user interface for the Field Employee Attendance system and WiFi Subscriber Billing & Invoicing system.
+## Persyaratan
 
----
+- Node.js `^20.19.0` atau `>=22.12.0` (batas engine Vite pada dependency yang terkunci).
+- npm. Versi package manager yang dicantumkan di `package.json`: npm `12.2.1`.
+- Backend Go berjalan dan dapat dijangkau browser.
 
-## ✨ Features
+Jalankan perintah dari folder `React-Frontend`.
 
-- **🛡️ Role-Based Interface:** Distinct dashboards and routing for 3 user roles: `Admin` (Business Owner), `Employee` (Field Worker), and `Customer` (WiFi Subscriber).
-- **🎨 Beautiful UI:** Fully styled using **Tailwind CSS v4** and the comprehensive **shadcn/ui** component library.
-- **⚡ Lightning Fast:** Powered by Vite for instantaneous hot-module replacement (HMR) and optimized production builds.
-- **📱 Fully Responsive:** Carefully crafted layouts (including Sidebars, Headers, and Breadcrumbs) that work seamlessly on Desktop and Mobile devices.
+## Konfigurasi API
 
-## 🚀 Tech Stack
+Buat file `.env` lokal (jangan commit) dengan tiga base URL berikut. Setiap URL harus menyertakan prefix `/api`, karena client menambahkan path endpoint seperti `/auth/login`.
 
-- **Framework:** [React 18+](https://react.dev/)
-- **Language:** [TypeScript](https://www.typescriptlang.org/)
-- **Build Tool:** [Vite](https://vitejs.dev/)
-- **Styling:** [Tailwind CSS v4](https://tailwindcss.com/)
-- **UI Components:** [shadcn/ui](https://ui.shadcn.com/)
-- **Linter:** ESLint / Oxlint
-
-## 📁 Project Structure
-
-The project strictly follows a **Feature-Based Architecture** for maximum scalability:
-
-```text
-Frontend-System/
-├── src/
-│   ├── components/      # Global UI Components (including shadcn/ui)
-│   │   ├── layouts/     # Global Layouts (Sidebar, Header, Base App)
-│   │   └── ui/          # Standardized UI elements (Buttons, Inputs, Cards)
-│   ├── features/        # Business Logic Grouped by Feature
-│   │   ├── attendance/
-│   │   ├── auth/
-│   │   ├── billing/
-│   │   └── users/
-│   ├── hooks/           # Custom React Hooks
-│   ├── lib/             # Third-party configurations (e.g., Axios setup)
-│   ├── pages/           # Role-based Routing (Admin, Employee, Customer)
-│   └── utils/           # Helper functions (Formatting, Validation)
-└── public/              # Static Assets (Images, Icons)
+```dotenv
+VITE_API_URL_LOCAL=http://localhost:8080/api
+VITE_API_URL_DEV=https://alamat-backend-development.example/api
+VITE_API_URL=https://alamat-backend-production.example/api
 ```
 
-## 🛠️ Quick Start
+Frontend memilih URL lokal ketika hostname browser `localhost` atau `127.0.0.1`, URL development untuk domain `.vercel.app` atau `.pages.dev`, dan URL produksi untuk hostname lainnya. Nilai `VITE_*` dimasukkan ke bundle browser saat build; jangan gunakan variabel ini untuk menyimpan secret.
 
-### 1. Prerequisites
+## Install dependency
 
-- Node.js (v18 or higher recommended)
-- npm, yarn, pnpm, or bun
+```powershell
+npm ci
+```
 
-### 2. Run the Application
+`npm ci` menggunakan `package-lock.json` agar versi dependency konsisten.
 
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
-2. Start the development server:
-   ```bash
-   npm run dev
-   ```
-3. Open your browser and navigate to the localhost URL provided in the terminal (usually `http://localhost:5173`).
+## Development
 
----
+Perintah development sama untuk mode Turbo maupun non-Turbo, karena script `dev` menjalankan Vite secara langsung:
 
-_Built for Modern ISP & Workforce Management._
+```powershell
+npm run dev
+```
+
+Buka URL yang dicetak Vite, biasanya `http://localhost:5173`. Pastikan backend Go tersedia pada `VITE_API_URL_LOCAL`.
+
+## Typecheck & Build
+
+```powershell
+npm run typecheck
+npm run build
+npm run build:vite
+```
+
+## Preview hasil build
+
+```powershell
+npm run preview
+npm run preview -- --host 0.0.0.0
+```
+
+## Lint
+
+```powershell
+npm run lint
+npm run lint:task
+```
+
+Hosting produksi harus mengirim fallback route SPA ke `index.html` untuk URL React Router. `vercel.json` sudah mengatur rewrite tersebut untuk deployment Vercel.
