@@ -6,9 +6,11 @@ import {
   getTodayAttendanceApi,
   getAttendanceHistoryApi,
   getAllAttendanceApi,
+  createManualAttendanceApi,
   updateAttendanceApi,
   type AttendanceRecord,
   type AttendanceActionResponse,
+  type CreateManualAttendanceInput,
   type UpdateAttendanceInput,
 } from "@/lib/api/attendance";
 import { AxiosError } from "axios";
@@ -143,6 +145,25 @@ export function useUpdateAttendance() {
     },
     onError: (error) => {
       toast.error(parseErrorMessage(error) || "Gagal memperbarui jam kehadiran");
+    },
+  });
+}
+
+export function useCreateManualAttendance() {
+  const queryClient = useQueryClient();
+
+  return useMutation<
+    { message: string; data: AttendanceRecord },
+    AxiosError<ApiErrorResponse>,
+    CreateManualAttendanceInput
+  >({
+    mutationFn: createManualAttendanceApi,
+    onSuccess: (response) => {
+      queryClient.invalidateQueries({ queryKey: ["attendance"] });
+      toast.success(response.message || "Absensi manual berhasil dicatat");
+    },
+    onError: (error) => {
+      toast.error(parseErrorMessage(error) || "Gagal mencatat absensi manual");
     },
   });
 }

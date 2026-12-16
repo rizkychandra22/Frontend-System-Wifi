@@ -18,8 +18,9 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
-import { Edit } from "lucide-react";
+import { Edit, Plus } from "lucide-react";
 import { useUpdateAttendance } from "@/features/attendance/hooks/use-attendance";
+import { ManualAttendanceDialog } from "@/features/attendance/components/manual-input-dialog";
 
 interface AdminAttendanceTableProps {
   attendances: AttendanceRecord[];
@@ -36,6 +37,7 @@ export function AdminAttendanceTable({ attendances }: AdminAttendanceTableProps)
   const [clockInTime, setClockInTime] = useState("");
   const [clockOutTime, setClockOutTime] = useState("");
   const [notes, setNotes] = useState("");
+  const [isManualDialogOpen, setIsManualDialogOpen] = useState(false);
 
   const updateMutation = useUpdateAttendance();
 
@@ -147,20 +149,31 @@ export function AdminAttendanceTable({ attendances }: AdminAttendanceTableProps)
           </div>
         </div>
 
-        <div className="flex items-center gap-2 w-full sm:w-auto">
-          <Input
-            type="date"
-            value={startDate}
-            onChange={(e) => setStartDate(e.target.value)}
-            className="h-9 w-full sm:w-36 text-xs flex-1"
-          />
-          <span className="text-muted-foreground text-sm shrink-0">-</span>
-          <Input
-            type="date"
-            value={endDate}
-            onChange={(e) => setEndDate(e.target.value)}
-            className="h-9 w-full sm:w-36 text-xs flex-1"
-          />
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto">
+          <div className="flex items-center gap-2 w-full sm:w-auto">
+            <Input
+              type="date"
+              value={startDate}
+              onChange={(e) => setStartDate(e.target.value)}
+              className="h-9 w-full sm:w-36 text-xs flex-1"
+            />
+            <span className="text-muted-foreground text-sm shrink-0">-</span>
+            <Input
+              type="date"
+              value={endDate}
+              onChange={(e) => setEndDate(e.target.value)}
+              className="h-9 w-full sm:w-36 text-xs flex-1"
+            />
+          </div>
+          <Button
+            type="button"
+            size="sm"
+            onClick={() => setIsManualDialogOpen(true)}
+            className="h-9 w-full sm:w-auto shrink-0 rounded-lg text-xs font-medium shadow-sm"
+          >
+            <Plus className="mr-1.5 h-4 w-4" />
+            Input Absen
+          </Button>
         </div>
       </div>
 
@@ -375,6 +388,8 @@ export function AdminAttendanceTable({ attendances }: AdminAttendanceTableProps)
           )}
         </DialogContent>
       </Dialog>
+
+      <ManualAttendanceDialog open={isManualDialogOpen} onOpenChange={setIsManualDialogOpen} />
     </div>
   );
 }

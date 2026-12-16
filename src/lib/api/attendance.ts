@@ -67,6 +67,24 @@ export interface UpdateAttendanceInput {
   notes?: string | null;
 }
 
+export interface CreateManualAttendanceInput {
+  user_id: number;
+  date: string;
+  clock_in?: string;
+  clock_out?: string;
+  grade?: string;
+  status?: "Hadir" | "Proses" | "Izin";
+  notes?: string;
+}
+
+export const createManualAttendanceApi = async (data: CreateManualAttendanceInput) => {
+  const response = await apiClient.post<{
+    message: string;
+    data: AttendanceRecord;
+  }>("/admin/attendance/manual", data);
+  return response.data;
+};
+
 export const updateAttendanceApi = async (id: number, data: UpdateAttendanceInput) => {
   const response = await apiClient.put(`/admin/attendance/${id}`, data);
   return response.data.data as AttendanceRecord;
