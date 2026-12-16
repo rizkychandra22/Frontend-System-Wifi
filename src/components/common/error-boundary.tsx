@@ -95,7 +95,11 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
   };
 
   componentDidCatch(error: Error, errorInfo: ErrorInfo): void {
-    console.error(`[${this.props.variant} ErrorBoundary] Uncaught runtime error:`, error, errorInfo);
+    console.error(
+      `[${this.props.variant} ErrorBoundary] Uncaught runtime error:`,
+      error,
+      errorInfo,
+    );
   }
 
   private reset = (): void => {
