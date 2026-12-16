@@ -12,15 +12,14 @@ Jalankan perintah dari folder `React-Frontend`.
 
 ## Konfigurasi API
 
-Buat file `.env` lokal (jangan commit) dengan tiga base URL berikut. Setiap URL harus menyertakan prefix `/api`, karena client menambahkan path endpoint seperti `/auth/login`.
+Atur dua base URL berikut. Setiap URL harus menyertakan prefix `/api`, karena client menambahkan path endpoint seperti `/auth/login`.
 
 ```dotenv
-VITE_API_URL_LOCAL=http://localhost:8080/api
-VITE_API_URL_DEV=https://alamat-backend-development.example/api
+VITE_API_URL_LOCAL=http://localhost:8081/api
 VITE_API_URL=https://alamat-backend-production.example/api
 ```
 
-Frontend memilih URL lokal ketika hostname browser `localhost` atau `127.0.0.1`, URL development untuk domain `.vercel.app` atau `.pages.dev`, dan URL produksi untuk hostname lainnya. Nilai `VITE_*` dimasukkan ke bundle browser saat build; jangan gunakan variabel ini untuk menyimpan secret.
+Frontend memilih URL lokal ketika hostname browser `localhost` atau `127.0.0.1`, dan URL produksi untuk hostname lainnya, termasuk deployment preview. `VITE_API_URL` dapat diatur sebagai build variable di hosting produksi. Nilai `VITE_*` dimasukkan ke bundle browser saat build; jangan gunakan variabel ini untuk menyimpan secret.
 
 ## Install dependency
 

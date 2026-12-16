@@ -3,24 +3,14 @@ import axiosRetry from "axios-retry";
 import { getToken, removeToken } from "./auth-utils";
 
 const LOCAL_URL = import.meta.env.VITE_API_URL_LOCAL;
-const DEV_URL = import.meta.env.VITE_API_URL_DEV;
 const PROD_URL = import.meta.env.VITE_API_URL;
 
-// Detect Environment
-function detectEnv(): "local" | "dev" | "prod" {
-  if (typeof window === "undefined") return "prod";
+// Gunakan backend lokal hanya saat frontend dibuka dari localhost.
+function getInitialUrl(): string {
+  if (typeof window === "undefined") return PROD_URL;
   const hostname = window.location.hostname;
 
-  if (hostname === "localhost" || hostname === "127.0.0.1") return "local";
-  if (hostname.includes(".vercel.app") || hostname.includes(".pages.dev")) return "dev";
-  return "prod";
-}
-
-// Resolve URL environment
-function getInitialUrl(): string {
-  const env = detectEnv();
-  if (env === "local") return LOCAL_URL;
-  if (env === "dev") return DEV_URL;
+  if (hostname === "localhost" || hostname === "127.0.0.1") return LOCAL_URL;
   return PROD_URL;
 }
 
