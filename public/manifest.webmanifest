@@ -1,0 +1,29 @@
+{
+  "id": "/login",
+  "name": "Netverse Fiber",
+  "short_name": "Netverse Fiber",
+  "start_url": "/login",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#2784d5",
+  "background_color": "#f3faff",
+  "icons": [
+    {
+      "src": "/netverse-fiber-logo.png",
+      "type": "image/png"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Netverse Fiber",
+      "short_name": "Netverse Fiber",
+      "url": "/login",
+      "icons": [
+        {
+          "src": "/netverse-fiber-logo.png",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

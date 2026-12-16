@@ -1,7 +1,7 @@
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Route, Routes, Navigate, Outlet } from "react-router-dom";
-import { AppLayout } from "@/components/layouts/app";
-import { WebLayout } from "@/components/layouts/web";
+import { AppLayout } from "./layouts/app";
+import { WebLayout } from "./layouts/web";
 import { PageLoader } from "@/components/page-loader";
 import { Toaster } from "@/components/ui/sonner";
 import { getUserData } from "@/lib/auth-utils";
