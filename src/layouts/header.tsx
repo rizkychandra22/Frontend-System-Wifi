@@ -11,7 +11,7 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import { Bell, Search, Sun, Moon } from "lucide-react";
-import { useTheme } from "@/components/tema-ui";
+import { useTheme } from "@/components/common/tema-ui";
 import { toast } from "sonner";
 
 // Custom Label Dictionary (Opsional untuk nama khusus)

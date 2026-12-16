@@ -1,8 +1,9 @@
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Route, Routes, Navigate, Outlet } from "react-router-dom";
-import { AppLayout } from "@/components/layouts/app";
-import { WebLayout } from "@/components/layouts/web";
-import { PageLoader } from "@/components/page-loader";
+import { AppLayout } from "./layouts/app";
+import { WebLayout } from "./layouts/web";
+import { PageLoader } from "@/components/common/page-loader";
+import { ErrorBoundary } from "@/components/common/error-boundary";
 import { Toaster } from "@/components/ui/sonner";
 import { getUserData } from "@/lib/auth-utils";
 import "./App.css";
@@ -51,7 +52,9 @@ function App() {
           <Route
             element={
               <Suspense fallback={<PageLoader variant="web" />}>
-                <WebLayout />
+                <ErrorBoundary variant="web">
+                  <WebLayout />
+                </ErrorBoundary>
               </Suspense>
             }
           >
@@ -63,13 +66,22 @@ function App() {
           </Route>
 
           {/* Auth Route */}
-          <Route path="/login" element={<LoginPage />} />
+          <Route
+            path="/login"
+            element={
+              <ErrorBoundary variant="app">
+                <LoginPage />
+              </ErrorBoundary>
+            }
+          />
 
           {/* Protected Routes */}
           <Route
             element={
               <Suspense fallback={<PageLoader variant="dashboard" />}>
-                <AppLayout />
+                <ErrorBoundary variant="app">
+                  <AppLayout />
+                </ErrorBoundary>
               </Suspense>
             }
           >
