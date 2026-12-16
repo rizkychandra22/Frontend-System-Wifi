@@ -14,7 +14,7 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { useTranslation } from "@/i18n";
 import { useWifiPackages } from "@/features/wifi-package/hooks/use-wifi-packages";
-import { formatWifiPackages } from "@/components/wifi-package";
+import { formatWifiPackages } from "@/components/common/wifi-package";
 
 export default function SubscriptionPage() {
   const { t } = useTranslation("SubscriptionPage");

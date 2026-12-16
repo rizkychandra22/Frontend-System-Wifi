@@ -3,7 +3,7 @@ import { type WifiPackage } from "@/lib/api/wifi_package";
 import { type Subscription } from "@/lib/api/subscription";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { useAdminContact } from "@/features/user/hooks/use-users";
-import { formatWifiPackages } from "@/components/wifi-package";
+import { formatWifiPackages } from "@/components/common/wifi-package";
 import { Button } from "@/components/ui/button";
 
 interface CustomerSubscriptionsProps {

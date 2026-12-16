@@ -2,7 +2,7 @@ import { Outlet, Navigate } from "react-router-dom";
 import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
 import { AppSidebar } from "./sidebar";
 import { Header } from "./header";
-import { ThemeProvider } from "@/components/tema-ui";
+import { ThemeProvider } from "@/components/common/tema-ui";
 import { isAuthenticated } from "@/lib/auth-utils";
 import { useSessionTimeout } from "@/components/auth/session-timeout-tracker";
 
