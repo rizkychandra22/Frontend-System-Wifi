@@ -1,5 +1,13 @@
 import { Button } from "@/components/ui/button";
 import {
+  Command,
+  CommandEmpty,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from "@/components/ui/command";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import {
   Select,
   SelectContent,
   SelectItem,
@@ -7,9 +15,11 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
+import { cn } from "@/lib/utils";
 import type { User } from "@/lib/api/users";
 import type { WifiPackage } from "@/lib/api/wifi_package";
-import { type FormEvent, useEffect } from "react";
+import { Check, ChevronsUpDown } from "lucide-react";
+import { type FormEvent, useEffect, useState } from "react";
 import { useCustomerSubscription } from "@/features/subscriptions/hooks/use-subscriptions";
 import { useCustomerPayments } from "@/features/payment/hooks/use-payments";
 
@@ -24,6 +34,7 @@ interface PaymentFormProps {
   onChange: (data: PaymentFormData) => void;
   onSubmit: (e: FormEvent) => void;
   isSubmitting: boolean;
+  popoverContainer?: HTMLElement | null;
   submitLabel?: string;
   customers: User[];
   packages: WifiPackage[];
@@ -35,12 +46,15 @@ export function PaymentForm({
   onChange,
   onSubmit,
   isSubmitting,
+  popoverContainer,
   submitLabel = "Simpan Pembayaran",
   customers,
   packages,
   isEdit = false,
 }: PaymentFormProps) {
+  const [isCustomerDropdownOpen, setIsCustomerDropdownOpen] = useState(false);
   const customerId = initialData.customer_id ? Number(initialData.customer_id) : null;
+  const selectedCustomer = customers.find((customer) => customer.id === customerId);
 
   // Fetch subscription dan payments secara dinamis saat customer_id dipilih
   const { subscription, isLoading: isSubLoading } = useCustomerSubscription(
@@ -109,28 +123,71 @@ export function PaymentForm({
             className="bg-muted text-foreground cursor-default"
           />
         ) : (
-          <Select
-            value={initialData.customer_id}
-            onValueChange={(val) => {
-              onChange({
-                ...initialData,
-                customer_id: val,
-                wifi_package_id: "",
-              });
-            }}
-            required
-          >
-            <SelectTrigger>
-              <SelectValue placeholder="Pilih Pelanggan" />
-            </SelectTrigger>
-            <SelectContent>
-              {customers.map((c: User) => (
-                <SelectItem key={c.id} value={c.id.toString()}>
-                  {c.name} - {c.phone}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+          <Popover open={isCustomerDropdownOpen} onOpenChange={setIsCustomerDropdownOpen}>
+            <PopoverTrigger asChild>
+              <Button
+                type="button"
+                variant="outline"
+                role="combobox"
+                aria-expanded={isCustomerDropdownOpen}
+                disabled={isSubmitting}
+                className="h-9 w-full justify-between px-3 text-sm font-normal"
+              >
+                <span className="truncate">
+                  {selectedCustomer
+                    ? `${selectedCustomer.name} - ${selectedCustomer.phone}`
+                    : "Cari dan pilih pelanggan..."}
+                </span>
+                <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent
+              container={popoverContainer}
+              className="pointer-events-auto w-[var(--radix-popover-trigger-width)] p-0"
+              align="start"
+            >
+              <Command>
+                <CommandInput autoFocus placeholder="Ketik nama atau nomor telepon..." />
+                <CommandList
+                  className="max-h-52 overflow-y-auto overscroll-contain no-scrollbar"
+                  style={{
+                    maxHeight: "13rem",
+                    overflowY: "auto",
+                    WebkitOverflowScrolling: "touch",
+                  }}
+                >
+                  <CommandEmpty>Pelanggan tidak ditemukan.</CommandEmpty>
+                  {customers.map((customer: User) => {
+                    const customerValue = customer.id.toString();
+                    const isSelected = initialData.customer_id === customerValue;
+
+                    return (
+                      <CommandItem
+                        key={customer.id}
+                        value={`${customer.name} ${customer.phone}`}
+                        onSelect={() => {
+                          onChange({
+                            ...initialData,
+                            customer_id: customerValue,
+                            wifi_package_id: "",
+                          });
+                          setIsCustomerDropdownOpen(false);
+                        }}
+                        className="cursor-pointer"
+                      >
+                        <Check
+                          className={cn("mr-2 h-4 w-4", isSelected ? "opacity-100" : "opacity-0")}
+                        />
+                        <span className="truncate">
+                          {customer.name} - {customer.phone}
+                        </span>
+                      </CommandItem>
+                    );
+                  })}
+                </CommandList>
+              </Command>
+            </PopoverContent>
+          </Popover>
         )}
       </div>
 
