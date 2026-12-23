@@ -4,10 +4,10 @@ import { AxiosError } from "axios";
 import { parseErrorMessage, type ApiErrorResponse } from "@/lib/api-error";
 import { toast } from "sonner";
 
-export function useUsers(all?: boolean) {
+export function useUsers() {
   const query = useQuery<User[], AxiosError<ApiErrorResponse>>({
-    queryKey: ["users", all],
-    queryFn: () => usersApi.getUsers(all),
+    queryKey: ["users"],
+    queryFn: usersApi.getUsers,
     refetchInterval: 10000,
     refetchOnWindowFocus: true,
     retry: 3,

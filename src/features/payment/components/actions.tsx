@@ -29,7 +29,7 @@ interface PaymentActionsProps {
 export function PaymentActions({ actionState, onClose }: PaymentActionsProps) {
   const [paymentDialogContentEl, setPaymentDialogContentEl] = useState<HTMLDivElement | null>(null);
   const { createMutation, updateMutation, deleteMutation } = usePaymentMutations();
-  const { users } = useUsers(true);
+  const { users } = useUsers();
   const customers = users.filter((u) => u.role === "customer");
   const {
     query: { data: packages = [] },

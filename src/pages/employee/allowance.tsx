@@ -26,7 +26,7 @@ export default function EmployeeAllowancePage() {
   });
 
   const { data: allowances = [], isLoading } = useAllowances(selectedMonth);
-  const { users } = useUsers(true);
+  const { users } = useUsers();
   const employeeCount = users.filter((u) => u.role === "employee").length;
 
   // Generate unique months
