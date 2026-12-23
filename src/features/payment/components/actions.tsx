@@ -115,7 +115,7 @@ export function PaymentActions({ actionState, onClose }: PaymentActionsProps) {
     <>
       {/* Dialog Add Payment */}
       <Dialog open={actionState.type === "add"} onOpenChange={(open) => !open && onClose()}>
-        <DialogContent ref={setPaymentDialogContentEl}>
+        <DialogContent ref={setPaymentDialogContentEl} className="overflow-visible">
           <DialogHeader>
             <DialogTitle>Tambah Pembayaran Baru</DialogTitle>
           </DialogHeader>
@@ -135,7 +135,7 @@ export function PaymentActions({ actionState, onClose }: PaymentActionsProps) {
 
       {/* Dialog Edit Payment */}
       <Dialog open={actionState.type === "edit"} onOpenChange={(open) => !open && onClose()}>
-        <DialogContent ref={setPaymentDialogContentEl}>
+        <DialogContent ref={setPaymentDialogContentEl} className="overflow-visible">
           <DialogHeader>
             <DialogTitle>Edit Pembayaran</DialogTitle>
           </DialogHeader>

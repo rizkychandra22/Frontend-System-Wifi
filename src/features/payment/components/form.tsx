@@ -111,7 +111,7 @@ export function PaymentForm({
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-6">
+    <form onSubmit={onSubmit} className="max-h-[75vh] space-y-6 overflow-y-auto no-scrollbar">
       <div className="space-y-2">
         <label className="text-sm font-medium">Nama Pelanggan</label>
         {isEdit ? (
