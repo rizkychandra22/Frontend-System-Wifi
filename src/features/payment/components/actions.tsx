@@ -27,6 +27,7 @@ interface PaymentActionsProps {
 }
 
 export function PaymentActions({ actionState, onClose }: PaymentActionsProps) {
+  const [paymentDialogContentEl, setPaymentDialogContentEl] = useState<HTMLDivElement | null>(null);
   const { createMutation, updateMutation, deleteMutation } = usePaymentMutations();
   const { users } = useUsers(true);
   const customers = users.filter((u) => u.role === "customer");
@@ -114,7 +115,7 @@ export function PaymentActions({ actionState, onClose }: PaymentActionsProps) {
     <>
       {/* Dialog Add Payment */}
       <Dialog open={actionState.type === "add"} onOpenChange={(open) => !open && onClose()}>
-        <DialogContent>
+        <DialogContent ref={setPaymentDialogContentEl}>
           <DialogHeader>
             <DialogTitle>Tambah Pembayaran Baru</DialogTitle>
           </DialogHeader>
@@ -123,6 +124,7 @@ export function PaymentActions({ actionState, onClose }: PaymentActionsProps) {
             onChange={setFormData}
             onSubmit={handleAddSubmit}
             isSubmitting={createMutation.isPending}
+            popoverContainer={paymentDialogContentEl}
             submitLabel="Simpan & Buat Pembayaran"
             customers={customers}
             packages={packages}
@@ -133,7 +135,7 @@ export function PaymentActions({ actionState, onClose }: PaymentActionsProps) {
 
       {/* Dialog Edit Payment */}
       <Dialog open={actionState.type === "edit"} onOpenChange={(open) => !open && onClose()}>
-        <DialogContent>
+        <DialogContent ref={setPaymentDialogContentEl}>
           <DialogHeader>
             <DialogTitle>Edit Pembayaran</DialogTitle>
           </DialogHeader>
@@ -142,6 +144,7 @@ export function PaymentActions({ actionState, onClose }: PaymentActionsProps) {
             onChange={setFormData}
             onSubmit={handleEditSubmit}
             isSubmitting={updateMutation.isPending}
+            popoverContainer={paymentDialogContentEl}
             submitLabel="Simpan Perubahan"
             customers={customers}
             packages={packages}
