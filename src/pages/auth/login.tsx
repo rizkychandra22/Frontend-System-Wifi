@@ -14,11 +14,11 @@ export default function LoginPage() {
     const reason = searchParams.get("reason");
     if (reason === "inactivity") {
       toast.warning(
-        "Sesi Anda telah berakhir karena tidak ada aktivitas selama 3 jam. Silakan login kembali.",
+        "Sesi Anda telah diakhiri. Silakan login kembali.",
       );
       setSearchParams({}, { replace: true });
     } else if (reason === "expired") {
-      toast.warning("Sesi login Anda telah habis (3 jam). Silakan login kembali.");
+      toast.warning("Sesi login Anda telah habis. Silakan login kembali.");
       setSearchParams({}, { replace: true });
     }
   }, [searchParams, setSearchParams]);
