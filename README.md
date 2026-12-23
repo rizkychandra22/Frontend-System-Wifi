@@ -12,14 +12,21 @@ Jalankan perintah dari folder `React-Frontend`.
 
 ## Konfigurasi API
 
-Atur dua base URL berikut. Setiap URL harus menyertakan prefix `/api`, karena client menambahkan path endpoint seperti `/auth/login`.
+Gunakan satu nama variable `VITE_API_URL`; nilainya berbeda sesuai mode build. URL harus menyertakan prefix `/api`, karena client menambahkan path endpoint seperti `/auth/login`.
+
+Untuk development lokal, isi `.env`:
 
 ```dotenv
-VITE_API_URL_LOCAL=http://localhost:8081/api
-VITE_API_URL=https://alamat-backend-production.example/api
+VITE_API_URL=http://localhost:8081/api
 ```
 
-Frontend memilih URL lokal ketika hostname browser `localhost` atau `127.0.0.1`, dan URL produksi untuk hostname lainnya, termasuk deployment preview. `VITE_API_URL` dapat diatur sebagai build variable di hosting produksi. Nilai `VITE_*` dimasukkan ke bundle browser saat build; jangan gunakan variabel ini untuk menyimpan secret.
+Untuk build production dari komputer lokal dengan Wrangler, buat `.env.production.local` (diabaikan Git) berisi URL API production:
+
+```dotenv
+VITE_API_URL=https://api.rizkychandra.dev/api
+```
+
+Vite otomatis memakai nilai dari `.env` saat development dan `.env.production.local` saat `npm run build`. Jika Cloudflare Pages yang menjalankan build dari Git, atur `VITE_API_URL` di **Settings → Variables and Secrets → Production**. Nilai `VITE_*` dimasukkan ke bundle browser saat build; jangan gunakan variabel ini untuk menyimpan secret.
 
 ## Install dependency
 
@@ -37,7 +44,7 @@ Perintah development sama untuk mode Turbo maupun non-Turbo, karena script `dev`
 npm run dev
 ```
 
-Buka URL yang dicetak Vite, biasanya `http://localhost:5173`. Pastikan backend Go tersedia pada `VITE_API_URL_LOCAL`.
+Buka URL yang dicetak Vite, biasanya `http://localhost:5173`. Pastikan backend Go tersedia pada URL di `VITE_API_URL` dalam `.env` lokal.
 
 ## Typecheck & Build
 

@@ -2,20 +2,8 @@ import axios, { type AxiosError } from "axios";
 import axiosRetry from "axios-retry";
 import { getToken, removeToken } from "./auth-utils";
 
-const LOCAL_URL = import.meta.env.VITE_API_URL_LOCAL;
-const PROD_URL = import.meta.env.VITE_API_URL;
-
-// Gunakan backend lokal hanya saat frontend dibuka dari localhost.
-function getInitialUrl(): string {
-  if (typeof window === "undefined") return PROD_URL;
-  const hostname = window.location.hostname;
-
-  if (hostname === "localhost" || hostname === "127.0.0.1") return LOCAL_URL;
-  return PROD_URL;
-}
-
 export const apiClient = axios.create({
-  baseURL: getInitialUrl(),
+  baseURL: import.meta.env.VITE_API_URL,
   timeout: 10000,
   headers: {
     "Content-Type": "application/json",
