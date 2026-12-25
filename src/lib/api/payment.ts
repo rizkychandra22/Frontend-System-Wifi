@@ -20,7 +20,64 @@ export interface Payment {
   updated_at: string;
 }
 
+export interface CurrentBill {
+  customer_id: number;
+  subscription_id: number;
+  wifi_package: WifiPackage;
+  billing_period: string;
+  billing_day: number;
+  package_price: number;
+  ppn: number;
+  total_amount: number;
+  status: "unpaid" | "pending" | "rejected" | "paid" | string;
+  can_submit: boolean;
+  submission_id?: number;
+  rejection_reason?: string;
+}
+
+export interface PaymentSubmission {
+  id: number;
+  customer_id: number;
+  subscription_id: number;
+  billing_period: string;
+  wifi_package_id: number;
+  package_price: number;
+  ppn: number;
+  total_amount: number;
+  payment_method: string;
+  status: string;
+  rejection_reason?: string | null;
+  reviewed_at?: string | null;
+  payment_id?: number | null;
+  created_at?: string | null;
+  updated_at?: string | null;
+}
+
+export interface CreatePaymentSubmissionResponse {
+  message: string;
+  data: PaymentSubmission;
+}
+
 export const paymentApi = {
+  getCurrentBill: async (): Promise<CurrentBill | null> => {
+    const response = await apiClient.get<{ data: CurrentBill | null }>("/payments/current-bill");
+    return response.data.data;
+  },
+  createPaymentSubmission: async (data: {
+    payment_method: string;
+    proof: File;
+  }): Promise<CreatePaymentSubmissionResponse> => {
+    const formData = new FormData();
+    formData.append("payment_method", data.payment_method);
+    formData.append("proof", data.proof);
+
+    const response = await apiClient.post<CreatePaymentSubmissionResponse>(
+      "/payments/current-bill/submissions",
+      formData,
+      { headers: { "Content-Type": "multipart/form-data" } },
+    );
+    return response.data;
+  },
   getAllPayments: async (): Promise<Payment[]> => {
     const response = await apiClient.get<{ data: Payment[] }>("/payments/invoice");
     return response.data.data;

@@ -5,6 +5,7 @@ import { parseErrorMessage, type ApiErrorResponse } from "@/lib/api-error";
 import { PaymentUserTable } from "@/features/payment/components/user/table";
 import { PaymentDetail } from "@/features/payment/components/detail";
 import { AxiosError } from "axios";
+import { CustomerPaymentSubmission } from "@/features/payment/components/customer-payment-submission";
 
 export default function CustomerBillingHistoryPage() {
   const [payments, setPayments] = useState<Payment[]>([]);
@@ -40,6 +41,8 @@ export default function CustomerBillingHistoryPage() {
           </p>
         </div>
       </div>
+
+      <CustomerPaymentSubmission />
 
       {error ? (
         <div className="bg-destructive/10 text-destructive p-4 rounded-lg">{error}</div>

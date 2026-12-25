@@ -1,8 +1,50 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { paymentApi, type Payment } from "@/lib/api/payment";
+import {
+  paymentApi,
+  type CurrentBill,
+  type Payment,
+  type CreatePaymentSubmissionResponse,
+} from "@/lib/api/payment";
 import { toast } from "sonner";
 import { AxiosError } from "axios";
 import { parseErrorMessage, type ApiErrorResponse } from "@/lib/api-error";
+
+export function useCurrentBill(customerId: number | undefined) {
+  const query = useQuery<CurrentBill | null, AxiosError<ApiErrorResponse>>({
+    queryKey: ["current-bill", customerId],
+    queryFn: paymentApi.getCurrentBill,
+    enabled: customerId !== undefined,
+    refetchInterval: 15000,
+    refetchOnWindowFocus: true,
+    retry: 2,
+  });
+
+  return {
+    ...query,
+    currentBill: query.data ?? null,
+    errorMessage: parseErrorMessage(query.error),
+  };
+}
+
+export function useCreatePaymentSubmission(customerId: number | undefined) {
+  const queryClient = useQueryClient();
+
+  return useMutation<
+    CreatePaymentSubmissionResponse,
+    AxiosError<ApiErrorResponse>,
+    { payment_method: string; proof: File }
+  >({
+    mutationFn: paymentApi.createPaymentSubmission,
+    onSuccess: (response) => {
+      toast.success(response.message || "Bukti pembayaran berhasil dikirim");
+      queryClient.invalidateQueries({ queryKey: ["current-bill", customerId] });
+      queryClient.invalidateQueries({ queryKey: ["payments", customerId] });
+    },
+    onError: (error) => {
+      toast.error(parseErrorMessage(error) || "Gagal mengirim bukti pembayaran");
+    },
+  });
+}
 
 export function useCustomerPayments(customerId: number | null) {
   const query = useQuery<Payment[], AxiosError<ApiErrorResponse>>({
