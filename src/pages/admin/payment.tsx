@@ -83,13 +83,13 @@ export default function PaymentsPage() {
                 value="history"
                 className="rounded-none border-b-2 border-transparent px-1 pb-2.5 pt-1.5 font-medium text-muted-foreground shadow-none data-[state=active]:border-primary data-[state=active]:text-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none hover:text-foreground text-[13px]"
               >
-                Riwayat
+                Invoice
               </TabsTrigger>
               <TabsTrigger
                 value="submissions"
                 className="rounded-none border-b-2 border-transparent px-1 pb-2.5 pt-1.5 font-medium text-muted-foreground shadow-none data-[state=active]:border-primary data-[state=active]:text-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none hover:text-foreground text-[13px]"
               >
-                Pengajuan
+                Pembayaran
               </TabsTrigger>
             </TabsList>
           </Tabs>
