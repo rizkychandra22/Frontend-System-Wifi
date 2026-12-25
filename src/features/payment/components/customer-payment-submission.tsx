@@ -174,19 +174,9 @@ export function CustomerPaymentSubmission() {
       </CardHeader>
 
       <CardContent className="space-y-6">
-        <div className="space-y-3 rounded-lg border bg-muted/30 p-4 text-sm">
-          <div className="flex justify-between gap-4">
-            <span className="text-muted-foreground">Harga paket</span>
-            <span className="text-right font-medium">{currency(currentBill.package_price)}</span>
-          </div>
-          <div className="flex justify-between gap-4">
-            <span className="text-muted-foreground">PPN</span>
-            <span className="text-right font-medium">{currency(currentBill.ppn)}</span>
-          </div>
-          <div className="flex justify-between gap-4 border-t pt-3 text-base font-bold">
-            <span>Total pembayaran</span>
-            <span className="text-right text-primary">{currency(currentBill.total_amount)}</span>
-          </div>
+        <div className="flex justify-between gap-4 rounded-lg border bg-muted/30 p-4 text-sm font-semibold">
+          <span>Tagihan paket WiFi</span>
+          <span className="text-right text-primary">{currency(currentBill.wifi_package.price)}</span>
         </div>
 
         {currentBill.status === "pending" && (
