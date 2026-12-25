@@ -27,7 +27,7 @@ export default function AdminAllowancePage() {
   });
 
   const { data: allowances = [], isLoading } = useAllowances(selectedMonth);
-  const { users } = useUsers(true);
+  const { users } = useUsers();
   const employeeCount = users.filter((u) => u.role === "employee").length;
 
   // Generate unique months for filtering dropdown

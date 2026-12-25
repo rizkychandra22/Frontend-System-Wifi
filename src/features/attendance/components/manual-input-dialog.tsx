@@ -61,7 +61,7 @@ function getEmptyForm(): ManualAttendanceFormData {
 }
 
 export function ManualAttendanceDialog({ open, onOpenChange }: ManualAttendanceDialogProps) {
-  const { users, isLoading: isLoadingUsers, errorMessage: usersError } = useUsers(true);
+  const { users, isLoading: isLoadingUsers, errorMessage: usersError } = useUsers();
   const createMutation = useCreateManualAttendance();
   const [formData, setFormData] = useState<ManualAttendanceFormData>(getEmptyForm);
   const [validationError, setValidationError] = useState("");

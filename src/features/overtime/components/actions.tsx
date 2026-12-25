@@ -28,7 +28,7 @@ interface OvertimeActionsProps {
 
 export function OvertimeActions({ actionState, onClose }: OvertimeActionsProps) {
   const { createMutation, updateMutation, deleteMutation } = useOvertimeMutations();
-  const { users } = useUsers(true);
+  const { users } = useUsers();
   const employees = users.filter((u) => u.role === "employee");
 
   const [formData, setFormData] = useState<OvertimeFormData>({

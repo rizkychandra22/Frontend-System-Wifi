@@ -27,7 +27,7 @@ interface SubscriptionActionsProps {
 
 export function SubscriptionActions({ actionState, onClose }: SubscriptionActionsProps) {
   const { createOrUpdateMutation, deleteMutation, isPending } = useSubscriptionMutations();
-  const { users } = useUsers(true);
+  const { users } = useUsers();
   const customers = users.filter((u) => u.role === "customer");
   const {
     query: { data: packages = [] },

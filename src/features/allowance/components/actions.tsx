@@ -27,7 +27,7 @@ interface AllowanceActionsProps {
 
 export function AllowanceActions({ actionState, onClose }: AllowanceActionsProps) {
   const { createMutation, updateMutation, deleteMutation } = useAllowanceMutations();
-  const { users } = useUsers(true);
+  const { users } = useUsers();
   const employees = users.filter((u) => u.role === "employee");
 
   const getCurrentMonth = () => {
