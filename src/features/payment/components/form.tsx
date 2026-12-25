@@ -21,7 +21,6 @@ import type { WifiPackage } from "@/lib/api/wifi_package";
 import { Check, ChevronsUpDown } from "lucide-react";
 import { type FormEvent, useEffect, useState } from "react";
 import { useCustomerSubscription } from "@/features/subscriptions/hooks/use-subscriptions";
-import { useCustomerPayments } from "@/features/payment/hooks/use-payments";
 
 export interface PaymentFormData {
   customer_id: string;
@@ -60,8 +59,6 @@ export function PaymentForm({
   const { subscription, isLoading: isSubLoading } = useCustomerSubscription(
     customerId ?? undefined,
   );
-  const { data: customerPayments = [], isLoading: isPaymentsLoading } =
-    useCustomerPayments(customerId);
 
   // Auto-fill paket WiFi berdasarkan langganan aktif pelanggan
   useEffect(() => {
@@ -84,7 +81,7 @@ export function PaymentForm({
   let isLocked = false;
 
   if (customerId && !isEdit) {
-    if (isSubLoading || isPaymentsLoading) {
+    if (isSubLoading) {
       lockMessage = "Memeriksa status pelanggan...";
       isLocked = true;
     } else if (!subscription) {
@@ -94,18 +91,33 @@ export function PaymentForm({
     } else if (subscription.status !== "active") {
       lockMessage = `Langganan pelanggan saat ini ditangguhkan/berhenti (Status: ${subscription.status}). Aktifkan kembali langganan di tab Data Langganan.`;
       isLocked = true;
-    } else if (customerPayments && customerPayments.length > 0) {
-      const latestPayment = customerPayments[0];
-      const latestPaymentDate = new Date(latestPayment.created_at);
-      const now = new Date();
+    } else {
+      const dateParts = (value: Date) => {
+        const parts = new Intl.DateTimeFormat("en-CA", {
+          timeZone: "Asia/Jakarta",
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+        }).formatToParts(value);
+        const part = (type: string) => Number(parts.find((item) => item.type === type)?.value);
+        return Date.UTC(part("year"), part("month") - 1, part("day"));
+      };
+      const dueTimestamp = dateParts(new Date(subscription.next_due_date));
+      const todayTimestamp = dateParts(new Date());
+      const day = 24 * 60 * 60 * 1000;
+      const firstPaymentDay = dueTimestamp - 7 * day;
+      const lastPaymentDay = dueTimestamp + 3 * day;
+      const formatDay = (timestamp: number) =>
+        new Date(timestamp).toLocaleDateString("id-ID", {
+          timeZone: "UTC",
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+        });
 
-      const diffTime = now.getTime() - latestPaymentDate.getTime();
-      const diffDays = diffTime / (1000 * 60 * 60 * 24);
-
-      if (diffDays < 14) {
+      if (todayTimestamp < firstPaymentDay || todayTimestamp > lastPaymentDay) {
         isLocked = true;
-        const nextInputDate = new Date(latestPaymentDate.getTime() + 14 * 24 * 60 * 60 * 1000);
-        lockMessage = `Pembayaran terkunci. Pembayaran terakhir baru diinput pada ${latestPaymentDate.toLocaleDateString("id-ID")}. Penginputan kembali baru dapat dilakukan setelah 14 hari (mulai ${nextInputDate.toLocaleDateString("id-ID")}).`;
+        lockMessage = `Pembayaran dapat diinput mulai ${formatDay(firstPaymentDay)} sampai ${formatDay(lastPaymentDay)} (H-7 sampai H+3 dari jatuh tempo).`;
       }
     }
   }
@@ -246,7 +258,7 @@ export function PaymentForm({
 
       {lockMessage && (
         <div
-          className={`p-4 rounded-lg text-xs border ${isLocked && !isSubLoading && !isPaymentsLoading ? "bg-red-50 text-red-700 border-red-200" : "bg-muted/50 text-muted-foreground"}`}
+          className={`p-4 rounded-lg text-xs border ${isLocked && !isSubLoading ? "bg-red-50 text-red-700 border-red-200" : "bg-muted/50 text-muted-foreground"}`}
         >
           {lockMessage}
         </div>

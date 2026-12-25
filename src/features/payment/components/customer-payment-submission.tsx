@@ -44,6 +44,17 @@ const formatBillingPeriod = (value: string) => {
   return new Intl.DateTimeFormat("id-ID", { month: "long", year: "numeric" }).format(date);
 };
 
+const formatDateOnly = (value: string) => {
+  const date = new Date(`${value.slice(0, 10)}T00:00:00Z`);
+  if (Number.isNaN(date.getTime())) return value.slice(0, 10);
+  return date.toLocaleDateString("id-ID", {
+    timeZone: "UTC",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+};
+
 function SubmissionStatus({ status }: { status: string }) {
   switch (status.toLowerCase()) {
     case "paid":
@@ -206,6 +217,17 @@ export function CustomerPaymentSubmission() {
             <CheckCircle2 className="h-4 w-4" />
             <AlertTitle>Pembayaran periode ini sudah lunas</AlertTitle>
             <AlertDescription>Terima kasih, pembayaran Anda telah berhasil diverifikasi.</AlertDescription>
+          </Alert>
+        )}
+
+        {currentBill.status === "window_closed" && (
+          <Alert>
+            <Clock3 className="h-4 w-4" />
+            <AlertTitle>Belum masuk waktu pembayaran</AlertTitle>
+            <AlertDescription>
+              Pembayaran dapat diajukan mulai {formatDateOnly(currentBill.payment_window_start)}
+              sampai {formatDateOnly(currentBill.payment_window_end)}.
+            </AlertDescription>
           </Alert>
         )}
 

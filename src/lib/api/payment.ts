@@ -26,10 +26,12 @@ export interface CurrentBill {
   wifi_package: WifiPackage;
   billing_period: string;
   billing_day: number;
+  payment_window_start: string;
+  payment_window_end: string;
   package_price: number;
   ppn: number;
   total_amount: number;
-  status: "unpaid" | "pending" | "rejected" | "paid" | string;
+  status: "unpaid" | "pending" | "rejected" | "paid" | "window_closed" | string;
   can_submit: boolean;
   submission_id?: number;
   rejection_reason?: string;
