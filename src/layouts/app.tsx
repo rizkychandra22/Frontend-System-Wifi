@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState } from "react";
 import { Outlet, Navigate } from "react-router-dom";
 import { Smartphone } from "lucide-react";
 import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
@@ -9,21 +9,9 @@ import { getUserData, isAuthenticated } from "@/lib/auth-utils";
 import { useSessionTimeout } from "@/components/auth/session-timeout-tracker";
 import { MobileMenu } from "./mobile-menu";
 
-function AppBackdrop({ children }: { children: ReactNode }) {
-  return (
-    <div className="relative isolate min-h-dvh w-full overflow-hidden bg-gradient-to-br from-indigo-50 via-white to-cyan-50 dark:from-slate-900 dark:via-slate-900 dark:to-slate-800">
-      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        <div className="absolute -left-[10%] -top-[20%] h-1/2 w-1/2 rounded-full bg-indigo-400/10 blur-[100px]" />
-        <div className="absolute -right-[10%] top-[60%] h-[60%] w-2/5 rounded-full bg-cyan-400/10 blur-[100px]" />
-      </div>
-      <div className="relative z-10 min-h-dvh">{children}</div>
-    </div>
-  );
-}
-
 function CustomerDesktopMessage() {
   return (
-    <main className="flex min-h-dvh items-center justify-center px-6 text-foreground">
+    <main className="flex min-h-dvh items-center justify-center bg-background px-6 text-foreground">
       <section className="w-full max-w-sm rounded-2xl border bg-card p-8 text-center shadow-sm">
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
           <Smartphone className="h-7 w-7" aria-hidden="true" />
@@ -73,41 +61,37 @@ export function AppLayout() {
   if (isCustomer) {
     return (
       <ThemeProvider defaultTheme="system" storageKey="vite-ui-theme">
-        <AppBackdrop>
-          {isMobileViewport === null ? (
-            <div className="min-h-dvh" aria-busy="true" />
-          ) : !isMobileViewport ? (
-            <CustomerDesktopMessage />
-          ) : (
-            <div className="mobile-shell flex min-h-dvh flex-col text-foreground">
-              <Header />
-              <main
-                className="min-h-0 flex-1 px-4 pt-5"
-                style={{ paddingBottom: "calc(4.5rem + env(safe-area-inset-bottom))" }}
-              >
-                <Outlet />
-              </main>
-              <MobileMenu />
-            </div>
-          )}
-        </AppBackdrop>
+        {isMobileViewport === null ? (
+          <div className="min-h-dvh bg-background" aria-busy="true" />
+        ) : !isMobileViewport ? (
+          <CustomerDesktopMessage />
+        ) : (
+          <div className="mobile-shell flex min-h-dvh flex-col bg-background text-foreground">
+            <Header />
+            <main
+              className="min-h-0 flex-1 px-4 pt-5"
+              style={{ paddingBottom: "calc(4.5rem + env(safe-area-inset-bottom))" }}
+            >
+              <Outlet />
+            </main>
+            <MobileMenu />
+          </div>
+        )}
       </ThemeProvider>
     );
   }
 
   return (
     <ThemeProvider defaultTheme="system" storageKey="vite-ui-theme">
-      <AppBackdrop>
-        <SidebarProvider className="bg-transparent">
-          <AppSidebar />
-          <SidebarInset className="flex flex-col flex-1 min-w-0 overflow-hidden bg-transparent">
-            <Header />
-            <main className="flex-1 overflow-y-auto bg-transparent p-4 md:p-6 lg:p-8">
-              <Outlet />
-            </main>
-          </SidebarInset>
-        </SidebarProvider>
-      </AppBackdrop>
+      <SidebarProvider>
+        <AppSidebar />
+        <SidebarInset className="flex flex-col flex-1 min-w-0 overflow-hidden">
+          <Header />
+          <main className="flex-1 overflow-y-auto bg-card dark:bg-background p-4 md:p-6 lg:p-8">
+            <Outlet />
+          </main>
+        </SidebarInset>
+      </SidebarProvider>
     </ThemeProvider>
   );
 }
