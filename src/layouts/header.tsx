@@ -13,6 +13,7 @@ import {
 import { Bell, Search, Sun, Moon } from "lucide-react";
 import { useTheme } from "@/components/common/tema-ui";
 import { toast } from "sonner";
+import { getUserData } from "@/lib/auth-utils";
 
 // Custom Label Dictionary (Opsional untuk nama khusus)
 const customLabels: Record<string, string> = {
@@ -34,6 +35,16 @@ export function Header() {
   const location = useLocation();
   const url = location.pathname;
   const { theme, setTheme } = useTheme();
+  const isCustomer = getUserData()?.role?.toLowerCase() === "customer";
+
+  const customerPageName =
+    url === "/subscriptions"
+      ? "Layanan"
+      : url === "/billing-history"
+        ? "Pembayaran"
+        : url === "/account"
+          ? "Akun"
+          : "Beranda";
 
   const isDark =
     theme === "dark" ||
@@ -73,11 +84,17 @@ export function Header() {
 
   return (
     <header className="flex h-14 shrink-0 items-center justify-between border-b border-border/40 bg-card/80 px-4 backdrop-blur-sm sticky top-0 z-10 dark:bg-background/80">
-      <div className="flex items-center gap-2">
-        <SidebarTrigger className="-ml-2 rounded-xl" />
-        <div className="mx-2 h-4 w-px bg-border/40 md:block" />
+      {isCustomer ? (
+        <div className="min-w-0 py-1">
+          <p className="truncate text-sm font-semibold leading-5">Netverse</p>
+          <p className="truncate text-xs leading-4 text-muted-foreground">{customerPageName}</p>
+        </div>
+      ) : (
+        <div className="flex items-center gap-2">
+          <SidebarTrigger className="-ml-2 rounded-xl" />
+          <div className="mx-2 h-4 w-px bg-border/40 md:block" />
 
-        <div className="md:block">
+          <div className="md:block">
           <Breadcrumb>
             <BreadcrumbList>
               {/* Root Item: Dashboard */}
@@ -145,8 +162,9 @@ export function Header() {
               })}
             </BreadcrumbList>
           </Breadcrumb>
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Right Controls Header */}
       <div className="ml-auto flex items-center gap-1">

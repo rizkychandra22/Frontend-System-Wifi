@@ -32,6 +32,7 @@ const EmployeeOvertimePage = lazy(() => import("@/pages/employee/overtime"));
 const EmployeeAllowancePage = lazy(() => import("@/pages/employee/allowance"));
 const CustomerSubscriptionsPage = lazy(() => import("@/pages/customer/subscriptions"));
 const CustomerBillingHistoryPage = lazy(() => import("@/pages/customer/billing-history"));
+const CustomerAccountPage = lazy(() => import("@/pages/customer/account"));
 
 // Protected Route Guard
 const ProtectedRouteGroup = ({ allowedRoles }: { allowedRoles: string[] }) => {
@@ -112,8 +113,11 @@ function App() {
             </Route>
 
             {/* Customer Routes */}
-            <Route path="/subscriptions" element={<CustomerSubscriptionsPage />} />
-            <Route path="/billing-history" element={<CustomerBillingHistoryPage />} />
+            <Route element={<ProtectedRouteGroup allowedRoles={["customer"]} />}>
+              <Route path="/subscriptions" element={<CustomerSubscriptionsPage />} />
+              <Route path="/billing-history" element={<CustomerBillingHistoryPage />} />
+              <Route path="/account" element={<CustomerAccountPage />} />
+            </Route>
           </Route>
         </Routes>
       </Suspense>

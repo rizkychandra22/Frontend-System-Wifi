@@ -36,28 +36,28 @@ Menyediakan pengalaman PWA khusus customer yang berorientasi pada penggunaan pon
 
 ### 2. Layout PWA customer
 
-- [ ] Buat layout khusus customer tanpa sidebar.
-- [ ] Pada header customer, ganti tombol buka sidebar dengan judul aplikasi **Netverse** dan tampilkan nama halaman aktif tepat di bawahnya.
-- [ ] Buat komponen navigasi generik `src/layouts/mobile-menu.tsx` yang memilih item menu berdasarkan role.
-- [ ] Isi konfigurasi awal role customer dengan navigasi bawah tetap berisi empat menu:
-  - [ ] **Beranda** menuju dashboard customer.
-  - [ ] **Layanan** menuju paket dan langganan customer.
-  - [ ] **Pembayaran** menuju tagihan, pengajuan pembayaran, dan riwayat.
-  - [ ] **Akun** menuju profil dan aksi keluar.
-- [ ] Strukturkan konfigurasi agar menu role lain dapat ditambahkan kemudian tanpa membuat komponen navigasi baru.
-- [ ] Tampilkan indikator menu aktif dan dukung navigasi keyboard serta pembaca layar.
-- [ ] Tambahkan padding konten agar bagian terakhir halaman tidak tertutup navigasi bawah.
-- [ ] Terapkan safe area bawah perangkat iOS dan ukuran target sentuh yang nyaman.
-- [ ] Sederhanakan header customer agar sesuai ruang layar ponsel.
+- [x] Atur shell customer tanpa sidebar melalui kondisi role pada `AppLayout` yang sudah ada.
+- [x] Gunakan `Header` yang sudah ada; untuk customer, tampilkan **Netverse** dan nama halaman aktif sebagai pengganti area tombol sidebar dan breadcrumb.
+- [x] Buat komponen navigasi generik `src/layouts/mobile-menu.tsx` yang memilih item menu berdasarkan role.
+- [x] Isi konfigurasi awal role customer dengan navigasi bawah tetap berisi empat menu:
+  - [x] **Beranda** menuju dashboard customer.
+  - [x] **Layanan** menuju paket dan langganan customer.
+  - [x] **Pembayaran** menuju tagihan, pengajuan pembayaran, dan riwayat.
+  - [x] **Akun** menuju informasi akun dan aksi keluar.
+- [x] Strukturkan konfigurasi agar menu role lain dapat ditambahkan kemudian tanpa membuat komponen navigasi baru.
+- [x] Tampilkan indikator menu aktif dan dukung navigasi keyboard serta pembaca layar.
+- [x] Tambahkan padding konten agar bagian terakhir halaman tidak tertutup navigasi bawah.
+- [x] Terapkan safe area bawah perangkat iOS dan ukuran target sentuh yang nyaman.
+- [x] Sederhanakan header customer agar sesuai ruang layar ponsel.
 
 ### 3. Pembatasan tampilan desktop customer
 
-- [ ] Deteksi viewport desktop untuk role customer.
-- [ ] Pada desktop, jangan render konten dan navigasi aplikasi customer.
-- [ ] Tampilkan layar informasi bahwa aplikasi customer digunakan melalui ponsel; hindari halaman kosong.
-- [ ] Pastikan pembatasan ini hanya mengatur presentasi frontend dan tidak menggantikan otorisasi backend.
-- [ ] Pastikan tampilan desktop admin dan karyawan tidak berubah.
-- [ ] Hapus item customer dari `AppSidebar`; sidebar tetap dipakai admin dan karyawan.
+- [x] Deteksi viewport desktop untuk role customer.
+- [x] Pada desktop, jangan render konten dan navigasi aplikasi customer.
+- [x] Tampilkan layar informasi bahwa aplikasi customer digunakan melalui ponsel; hindari halaman kosong.
+- [x] Pastikan pembatasan ini hanya mengatur presentasi frontend dan tidak menggantikan otorisasi backend.
+- [x] Pastikan tampilan desktop admin dan karyawan tidak berubah.
+- [x] Hapus item customer dari `AppSidebar`; sidebar tetap dipakai admin dan karyawan.
 
 ### 4. Beranda dan layanan
 
@@ -100,7 +100,7 @@ Menyediakan pengalaman PWA khusus customer yang berorientasi pada penggunaan pon
 ## Urutan pengerjaan
 
 1. Selaraskan kontrak API dan route guard.
-2. Buat layout customer, navigasi bawah, dan desktop gate.
+2. Tambahkan kondisi customer pada `AppLayout` dan `Header` yang ada, lalu sediakan navigasi bawah generik.
 3. Integrasikan halaman Beranda, Layanan, Pembayaran, dan Akun.
 4. Lengkapi manifest, ikon, service worker, dan fallback offline.
 5. Verifikasi pada viewport ponsel, desktop gate, Android PWA, dan iOS home screen.
