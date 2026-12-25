@@ -4,6 +4,7 @@ import { useAllSubscriptions } from "@/features/subscriptions/hooks/use-subscrip
 import { Input } from "@/components/ui/input";
 import { Plus, Search } from "lucide-react";
 import { PaymentTable } from "@/features/payment/components/table";
+import { PaymentSubmissionTable } from "@/features/payment/components/submission-table";
 import { PaymentActions, type ActionState } from "@/features/payment/components/actions";
 import { SubscriptionTable } from "@/features/subscriptions/components/table";
 import {
@@ -56,7 +57,7 @@ export default function PaymentsPage() {
             Data Langganan & Pembayaran
           </h2>
           <p className="text-muted-foreground text-sm">
-            Kelola langganan paket WiFi aktif pelanggan dan riwayat pencatatan transaksi bulanan.
+            Kelola langganan, riwayat pembayaran, dan pengajuan bukti bayar pelanggan.
           </p>
         </div>
       </div>
@@ -71,18 +72,24 @@ export default function PaymentsPage() {
             }}
             className="w-full sm:w-auto relative"
           >
-            <TabsList className="grid grid-cols-2 w-full sm:flex sm:w-auto h-auto p-0 bg-transparent sm:gap-6 justify-start rounded-none border-none">
+            <TabsList className="grid grid-cols-3 w-full sm:flex sm:w-auto h-auto p-0 bg-transparent sm:gap-6 justify-start rounded-none border-none">
               <TabsTrigger
                 value="subscriptions"
                 className="rounded-none border-b-2 border-transparent px-1 pb-2.5 pt-1.5 font-medium text-muted-foreground shadow-none data-[state=active]:border-primary data-[state=active]:text-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none hover:text-foreground text-[13px]"
               >
-                Data Langganan ({filteredSubscriptions.length})
+                Langganan
               </TabsTrigger>
               <TabsTrigger
                 value="history"
                 className="rounded-none border-b-2 border-transparent px-1 pb-2.5 pt-1.5 font-medium text-muted-foreground shadow-none data-[state=active]:border-primary data-[state=active]:text-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none hover:text-foreground text-[13px]"
               >
-                Riwayat Pembayaran ({filteredPayments.length})
+                Riwayat
+              </TabsTrigger>
+              <TabsTrigger
+                value="submissions"
+                className="rounded-none border-b-2 border-transparent px-1 pb-2.5 pt-1.5 font-medium text-muted-foreground shadow-none data-[state=active]:border-primary data-[state=active]:text-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none hover:text-foreground text-[13px]"
+              >
+                Pengajuan
               </TabsTrigger>
             </TabsList>
           </Tabs>
@@ -95,7 +102,9 @@ export default function PaymentsPage() {
               placeholder={
                 activeTab === "subscriptions"
                   ? "Cari nama atau nomor HP..."
-                  : "Cari pelanggan atau invoice..."
+                  : activeTab === "history"
+                    ? "Cari pelanggan atau invoice..."
+                    : "Cari pelanggan atau paket..."
               }
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -113,7 +122,7 @@ export default function PaymentsPage() {
                 <Plus className="h-3.5 w-3.5 mr-1" />
                 Tambah Langganan
               </UIButton>
-            ) : (
+            ) : activeTab === "history" ? (
               <UIButton
                 size="sm"
                 onClick={() => setPaymentAction({ type: "add", payment: null })}
@@ -122,7 +131,7 @@ export default function PaymentsPage() {
                 <Plus className="h-3.5 w-3.5 mr-1" />
                 Tambah Pembayaran
               </UIButton>
-            )}
+            ) : null}
           </div>
         </div>
 
@@ -141,6 +150,9 @@ export default function PaymentsPage() {
               onEdit={(payment) => setPaymentAction({ type: "edit", payment })}
               onDelete={(payment) => setPaymentAction({ type: "delete", payment })}
             />
+          </TabsContent>
+          <TabsContent value="submissions" className="mt-0">
+            <PaymentSubmissionTable searchQuery={searchQuery} />
           </TabsContent>
         </Tabs>
       </div>

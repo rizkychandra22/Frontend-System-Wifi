@@ -46,6 +46,10 @@ export interface PaymentSubmission {
   total_amount: number;
   payment_method: string;
   status: string;
+  customer?: User;
+  wifi_package?: WifiPackage;
+  reviewed_by?: User;
+  proof_path?: string;
   rejection_reason?: string | null;
   reviewed_at?: string | null;
   payment_id?: number | null;
@@ -54,6 +58,11 @@ export interface PaymentSubmission {
 }
 
 export interface CreatePaymentSubmissionResponse {
+  message: string;
+  data: PaymentSubmission;
+}
+
+export interface ReviewPaymentSubmissionResponse {
   message: string;
   data: PaymentSubmission;
 }
@@ -75,6 +84,28 @@ export const paymentApi = {
       "/payments/current-bill/submissions",
       formData,
       { headers: { "Content-Type": "multipart/form-data" } },
+    );
+    return response.data;
+  },
+  getPaymentSubmissions: async (status?: string): Promise<PaymentSubmission[]> => {
+    const response = await apiClient.get<{ data: PaymentSubmission[] }>("/payments/submissions", {
+      params: status ? { status } : undefined,
+    });
+    return response.data.data;
+  },
+  getPaymentSubmissionProof: async (id: number): Promise<Blob> => {
+    const response = await apiClient.get<Blob>(`/payments/submissions/${id}/proof`, {
+      responseType: "blob",
+    });
+    return response.data;
+  },
+  reviewPaymentSubmission: async (
+    id: number,
+    data: { status: "approved" | "rejected"; rejection_reason?: string },
+  ): Promise<ReviewPaymentSubmissionResponse> => {
+    const response = await apiClient.patch<ReviewPaymentSubmissionResponse>(
+      `/payments/submissions/${id}/review`,
+      data,
     );
     return response.data;
   },

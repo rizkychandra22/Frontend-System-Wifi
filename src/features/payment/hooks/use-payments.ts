@@ -3,7 +3,9 @@ import {
   paymentApi,
   type CurrentBill,
   type Payment,
+  type PaymentSubmission,
   type CreatePaymentSubmissionResponse,
+  type ReviewPaymentSubmissionResponse,
 } from "@/lib/api/payment";
 import { toast } from "sonner";
 import { AxiosError } from "axios";
@@ -42,6 +44,44 @@ export function useCreatePaymentSubmission(customerId: number | undefined) {
     },
     onError: (error) => {
       toast.error(parseErrorMessage(error) || "Gagal mengirim bukti pembayaran");
+    },
+  });
+}
+
+export function usePaymentSubmissions() {
+  const query = useQuery<PaymentSubmission[], AxiosError<ApiErrorResponse>>({
+    queryKey: ["payment-submissions"],
+    queryFn: () => paymentApi.getPaymentSubmissions(),
+    refetchInterval: 10000,
+    refetchOnWindowFocus: true,
+    retry: 2,
+  });
+
+  return {
+    ...query,
+    submissions: query.data ?? [],
+    errorMessage: parseErrorMessage(query.error),
+  };
+}
+
+export function useReviewPaymentSubmission() {
+  const queryClient = useQueryClient();
+
+  return useMutation<
+    ReviewPaymentSubmissionResponse,
+    AxiosError<ApiErrorResponse>,
+    { id: number; status: "approved" | "rejected"; rejection_reason?: string }
+  >({
+    mutationFn: ({ id, status, rejection_reason }) =>
+      paymentApi.reviewPaymentSubmission(id, { status, rejection_reason }),
+    onSuccess: (response) => {
+      toast.success(response.message || "Pengajuan pembayaran berhasil diproses");
+      queryClient.invalidateQueries({ queryKey: ["payment-submissions"] });
+      queryClient.invalidateQueries({ queryKey: ["payments"] });
+      queryClient.invalidateQueries({ queryKey: ["current-bill"] });
+    },
+    onError: (error) => {
+      toast.error(parseErrorMessage(error) || "Gagal memproses pengajuan pembayaran");
     },
   });
 }
