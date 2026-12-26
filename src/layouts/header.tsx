@@ -13,6 +13,7 @@ import {
 import { Bell, Search, Sun, Moon } from "lucide-react";
 import { useTheme } from "@/components/common/tema-ui";
 import { toast } from "sonner";
+import { Separator } from "@/components/ui/separator";
 
 // Custom Label Dictionary (Opsional untuk nama khusus)
 const customLabels: Record<string, string> = {
@@ -82,7 +83,8 @@ export function Header({ isMobileCustomer = false }: { isMobileCustomer?: boolea
   };
 
   return (
-    <header className="flex h-14 shrink-0 items-center justify-between border-b border-border/40 bg-card/80 px-4 backdrop-blur-sm sticky top-0 z-10 dark:bg-background/80">
+    <>
+    <header className="flex h-14 shrink-0 items-center justify-between bg-card/80 px-4 backdrop-blur-sm sticky top-0 z-10 dark:bg-background/80">
       {isMobileCustomer ? (
         <div className="min-w-0 py-1">
           <p className="truncate text-sm font-semibold leading-5">Netverse</p>
@@ -204,5 +206,7 @@ export function Header({ isMobileCustomer = false }: { isMobileCustomer?: boolea
         </Button>
       </div>
     </header>
+    <Separator />
+    </>
   );
 }

@@ -23,6 +23,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarFooter,
+  SidebarTrigger,
 } from "@/components/ui/sidebar";
 import {
   LayoutDashboard,
@@ -40,9 +41,11 @@ import {
   Gift,
 } from "lucide-react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Separator } from "@/components/ui/separator";
 import { LogoutAlertDialog } from "@/components/auth/logout-dialog";
 import { getUserData } from "@/lib/auth-utils";
 import { useUpdateProfile, useUpdatePassword } from "@/features/auth/hooks/use-profile";
+import MainLogo from "@/assets/main-logo.png";
 
 export function AppSidebar() {
   const location = useLocation();
@@ -156,18 +159,31 @@ export function AppSidebar() {
 
   return (
     <Sidebar className="border-r border-border">
-      <SidebarHeader className="border-b border-border/40 px-4 py-4">
-        <Link to="/dashboard" className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center">
-            <Wifi className="w-4 h-4 text-white" />
-          </div>
-          <div className="flex flex-col">
-            <span className="text-[13px] font-bold tracking-tight font-display">System WiFi</span>
-            <span className="text-[10px] text-muted-foreground uppercase">Management</span>
-          </div>
-        </Link>
+      <SidebarHeader className="px-3 py-3">
+        <div className="flex items-center justify-between w-full">
+          <Link to="/dashboard" className="flex items-center gap-2.5 min-w-0">
+            <img
+              src={MainLogo}
+              alt="Logo Netverse"
+              className="h-8 w-8 shrink-0 scale-150 object-contain"
+            />
+            <div className="flex flex-col min-w-0">
+              <span className="text-[12px] font-semibold tracking-tight font-display truncate">
+                Netverse Fiber
+              </span>
+              <span className="text-[10px] text-muted-foreground uppercase truncate">
+                Network System
+              </span>
+            </div>
+          </Link>
+          <SidebarTrigger
+            className="h-7 w-7 rounded-lg md:hidden text-muted-foreground hover:text-foreground shrink-0"
+            aria-label="Tutup Sidebar"
+          />
+        </div>
       </SidebarHeader>
 
+      <Separator />
       <SidebarContent className="px-2 py-2 no-scrollbar">
         {/* Beranda */}
         <SidebarGroup>
