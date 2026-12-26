@@ -4,7 +4,7 @@ import { getUser, getUserData } from "@/lib/auth-utils";
 import { paymentApi, type Payment } from "@/lib/api/payment";
 import { parseErrorMessage, type ApiErrorResponse } from "@/lib/api-error";
 import { PaymentDetail } from "@/features/payment/detail";
-import { CustomerPaymentSubmission } from "@/features/payment/customer-payment-submission";
+import { SubmissionCustomer } from "@/features/payment/submission-customer";
 import { useAllPayments } from "@/hooks/use-payments";
 import { useAllSubscriptions } from "@/hooks/use-subscriptions";
 import { Input } from "@/components/ui/input";
@@ -12,11 +12,11 @@ import { Plus, Search } from "lucide-react";
 import { PaymentTable } from "@/features/payment/table";
 import { PaymentSubmissionTable } from "@/features/payment/submission-table";
 import { PaymentActions, type ActionState } from "@/features/payment/actions";
-import { SubscriptionTable } from "@/features/subscriptions/table";
+import { SubscriptionTable } from "@/features/subscription/table";
 import {
   SubscriptionActions,
   type SubscriptionActionState,
-} from "@/features/subscriptions/actions";
+} from "@/features/subscription/actions";
 import { Button as UIButton } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
@@ -59,7 +59,7 @@ function CustomerPaymentsPage() {
         </p>
       </div>
 
-      <CustomerPaymentSubmission />
+      <SubmissionCustomer />
 
       {error ? (
         <div className="rounded-lg bg-destructive/10 p-4 text-destructive">{error}</div>

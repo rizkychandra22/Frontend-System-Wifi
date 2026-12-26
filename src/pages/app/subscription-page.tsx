@@ -4,7 +4,7 @@ import { customerApi } from "@/lib/api/customer";
 import { wifiPackageApi, type WifiPackage } from "@/lib/api/wifi_package";
 import { type Subscription } from "@/lib/api/subscription";
 import { parseErrorMessage, type ApiErrorResponse } from "@/lib/api-error";
-import { CustomerSubscriptions } from "@/features/subscriptions/customer-subscriptions";
+import { CustomerSubscriptions } from "@/features/subscription/customer-subscriptions";
 import { AxiosError } from "axios";
 
 export default function SubscriptionPage() {

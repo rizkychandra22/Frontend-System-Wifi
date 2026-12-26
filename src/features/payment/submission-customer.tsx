@@ -77,7 +77,7 @@ function SubmissionStatus({ status }: { status: string }) {
   }
 }
 
-export function CustomerPaymentSubmission() {
+export function SubmissionCustomer() {
   const user = getUser();
   const customerId = user?.id;
   const { currentBill, isLoading, isError, errorMessage, refetch } = useCurrentBill(customerId);
