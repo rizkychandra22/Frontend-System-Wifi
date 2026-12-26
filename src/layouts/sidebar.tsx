@@ -157,6 +157,9 @@ export function AppSidebar() {
     return url === path || url.startsWith(path + "/");
   };
 
+  const menuButtonClassName =
+    "relative rounded-xl transition-all data-[active=true]:bg-primary/10 data-[active=true]:text-primary data-[active=true]:font-medium data-[active=true]:pr-7 data-[active=true]:before:content-[''] data-[active=true]:before:absolute data-[active=true]:before:right-3 data-[active=true]:before:top-3 data-[active=true]:before:w-2 data-[active=true]:before:h-2 data-[active=true]:before:rounded-full data-[active=true]:before:bg-primary data-[active=true]:before:opacity-75 data-[active=true]:before:animate-ping group-data-[collapsible=icon]:before:hidden data-[active=true]:after:content-[''] data-[active=true]:after:absolute data-[active=true]:after:right-3 data-[active=true]:after:top-3 data-[active=true]:after:w-2 data-[active=true]:after:h-2 data-[active=true]:after:rounded-full data-[active=true]:after:bg-primary group-data-[collapsible=icon]:after:hidden";
+
   return (
     <Sidebar className="border-r border-border">
       <SidebarHeader className="px-3 py-3">
@@ -165,7 +168,7 @@ export function AppSidebar() {
             <img
               src={MainLogo}
               alt="Logo Netverse"
-              className="h-8 w-8 shrink-0 scale-150 object-contain"
+              className="h-8 w-8 shrink-0 object-contain"
             />
             <div className="flex flex-col min-w-0">
               <span className="text-[12px] font-semibold tracking-tight font-display truncate">
@@ -190,35 +193,27 @@ export function AppSidebar() {
           <SidebarGroupLabel className="px-3 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/70">
             Beranda {user?.role}
           </SidebarGroupLabel>
-
-          {hasRole(["admin", "employee", "customer"]) && (
-            <SidebarGroupContent>
-              <SidebarMenu>
-                <SidebarMenuItem>
-                  <SidebarMenuButton
-                    asChild
-                    isActive={isActive("/dashboard", true)}
-                    className="rounded-xl transition-all data-[active=true]:bg-primary/10 data-[active=true]:text-primary data-[active=true]:font-medium"
-                  >
-                    <Link to="/dashboard">
-                      <LayoutDashboard className="w-[18px] h-[18px]" />
-                      <span className="text-[13px]">Dashboard</span>
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              </SidebarMenu>
-            </SidebarGroupContent>
-          )}
-
-          {hasRole("employee") && (
-            <>
-              <SidebarGroupContent>
-                <SidebarMenu>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton
+                  asChild
+                  isActive={isActive("/dashboard", true)}
+                  className={menuButtonClassName}
+                >
+                  <Link to="/dashboard">
+                    <LayoutDashboard className="w-[18px] h-[18px]" />
+                    <span className="text-[13px]">Dashboard</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+              {hasRole("employee") && (
+                <>
                   <SidebarMenuItem>
                     <SidebarMenuButton
                       asChild
                       isActive={isActive("/attendance/record")}
-                      className="rounded-xl transition-all data-[active=true]:bg-primary/10 data-[active=true]:text-primary data-[active=true]:font-medium"
+                      className={menuButtonClassName}
                     >
                       <Link to="/attendance/record">
                         <MapPin className="w-[18px] h-[18px]" />
@@ -226,15 +221,11 @@ export function AppSidebar() {
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
-                </SidebarMenu>
-              </SidebarGroupContent>
-              <SidebarGroupContent>
-                <SidebarMenu>
                   <SidebarMenuItem>
                     <SidebarMenuButton
                       asChild
                       isActive={isActive("/attendance/history")}
-                      className="rounded-xl transition-all data-[active=true]:bg-primary/10 data-[active=true]:text-primary data-[active=true]:font-medium"
+                      className={menuButtonClassName}
                     >
                       <Link to="/attendance/history">
                         <ClipboardList className="w-[18px] h-[18px]" />
@@ -242,20 +233,15 @@ export function AppSidebar() {
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
-                </SidebarMenu>
-              </SidebarGroupContent>
-            </>
-          )}
-
-          {hasRole("customer") && (
-            <>
-              <SidebarGroupContent>
-                <SidebarMenu>
+                </>
+              )}
+              {hasRole("customer") && (
+                <>
                   <SidebarMenuItem>
                     <SidebarMenuButton
                       asChild
                       isActive={isActive("/subscriptions")}
-                      className="rounded-xl transition-all data-[active=true]:bg-primary/10 data-[active=true]:text-primary data-[active=true]:font-medium"
+                      className={menuButtonClassName}
                     >
                       <Link to="/subscriptions">
                         <Wifi className="w-[18px] h-[18px]" />
@@ -263,15 +249,11 @@ export function AppSidebar() {
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
-                </SidebarMenu>
-              </SidebarGroupContent>
-              <SidebarGroupContent>
-                <SidebarMenu>
                   <SidebarMenuItem>
                     <SidebarMenuButton
                       asChild
                       isActive={isActive("/billing-history")}
-                      className="rounded-xl transition-all data-[active=true]:bg-primary/10 data-[active=true]:text-primary data-[active=true]:font-medium"
+                      className={menuButtonClassName}
                     >
                       <Link to="/billing-history">
                         <Receipt className="w-[18px] h-[18px]" />
@@ -279,10 +261,10 @@ export function AppSidebar() {
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
-                </SidebarMenu>
-              </SidebarGroupContent>
-            </>
-          )}
+                </>
+              )}
+            </SidebarMenu>
+          </SidebarGroupContent>
         </SidebarGroup>
 
         {hasRole("employee") && (
@@ -297,7 +279,7 @@ export function AppSidebar() {
                     <SidebarMenuButton
                       asChild
                       isActive={isActive("/employee/add-customers")}
-                      className="rounded-xl transition-all data-[active=true]:bg-primary/10 data-[active=true]:text-primary data-[active=true]:font-medium"
+                      className={menuButtonClassName}
                     >
                       <Link to="/employee/add-customers">
                         <Users className="w-[18px] h-[18px]" />
@@ -305,15 +287,11 @@ export function AppSidebar() {
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
-                </SidebarMenu>
-              </SidebarGroupContent>
-              <SidebarGroupContent>
-                <SidebarMenu>
                   <SidebarMenuItem>
                     <SidebarMenuButton
                       asChild
                       isActive={isActive("/employee/payments")}
-                      className="rounded-xl transition-all data-[active=true]:bg-primary/10 data-[active=true]:text-primary data-[active=true]:font-medium"
+                      className={menuButtonClassName}
                     >
                       <Link to="/employee/payments">
                         <FileText className="w-[18px] h-[18px]" />
@@ -321,15 +299,11 @@ export function AppSidebar() {
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
-                </SidebarMenu>
-              </SidebarGroupContent>
-              <SidebarGroupContent>
-                <SidebarMenu>
                   <SidebarMenuItem>
                     <SidebarMenuButton
                       asChild
                       isActive={isActive("/employee/overtime")}
-                      className="rounded-xl transition-all data-[active=true]:bg-primary/10 data-[active=true]:text-primary data-[active=true]:font-medium"
+                      className={menuButtonClassName}
                     >
                       <Link to="/employee/overtime">
                         <Briefcase className="w-[18px] h-[18px]" />
@@ -351,7 +325,7 @@ export function AppSidebar() {
                     <SidebarMenuButton
                       asChild
                       isActive={isActive("/employee/allowances")}
-                      className="rounded-xl transition-all data-[active=true]:bg-primary/10 data-[active=true]:text-primary data-[active=true]:font-medium"
+                      className={menuButtonClassName}
                     >
                       <Link to="/employee/allowances">
                         <Gift className="w-[18px] h-[18px]" />
@@ -359,15 +333,11 @@ export function AppSidebar() {
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
-                </SidebarMenu>
-              </SidebarGroupContent>
-              <SidebarGroupContent>
-                <SidebarMenu>
                   <SidebarMenuItem>
                     <SidebarMenuButton
                       asChild
                       isActive={isActive("/employee/payroll-slip")}
-                      className="rounded-xl transition-all data-[active=true]:bg-primary/10 data-[active=true]:text-primary data-[active=true]:font-medium"
+                      className={menuButtonClassName}
                     >
                       <Link to="/employee/payroll-slip">
                         <Calculator className="w-[18px] h-[18px]" />
@@ -393,7 +363,7 @@ export function AppSidebar() {
                     <SidebarMenuButton
                       asChild
                       isActive={isActive("/dashboard/users")}
-                      className="rounded-xl transition-all data-[active=true]:bg-primary/10 data-[active=true]:text-primary data-[active=true]:font-medium"
+                      className={menuButtonClassName}
                     >
                       <Link to="/dashboard/users">
                         <Users className="w-[18px] h-[18px]" />
@@ -401,15 +371,11 @@ export function AppSidebar() {
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
-                </SidebarMenu>
-              </SidebarGroupContent>
-              <SidebarGroupContent>
-                <SidebarMenu>
                   <SidebarMenuItem>
                     <SidebarMenuButton
                       asChild
                       isActive={isActive("/dashboard/attendance", true)}
-                      className="rounded-xl transition-all data-[active=true]:bg-primary/10 data-[active=true]:text-primary data-[active=true]:font-medium"
+                      className={menuButtonClassName}
                     >
                       <Link to="/dashboard/attendance">
                         <CalendarDays className="w-[18px] h-[18px]" />
@@ -417,15 +383,11 @@ export function AppSidebar() {
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
-                </SidebarMenu>
-              </SidebarGroupContent>
-              <SidebarGroupContent>
-                <SidebarMenu>
                   <SidebarMenuItem>
                     <SidebarMenuButton
                       asChild
                       isActive={isActive("/dashboard/wifi-packages")}
-                      className="rounded-xl transition-all data-[active=true]:bg-primary/10 data-[active=true]:text-primary data-[active=true]:font-medium"
+                      className={menuButtonClassName}
                     >
                       <Link to="/dashboard/wifi-packages">
                         <Wifi className="w-[18px] h-[18px]" />
@@ -433,15 +395,11 @@ export function AppSidebar() {
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
-                </SidebarMenu>
-              </SidebarGroupContent>
-              <SidebarGroupContent>
-                <SidebarMenu>
                   <SidebarMenuItem>
                     <SidebarMenuButton
                       asChild
                       isActive={isActive("/dashboard/payments", true)}
-                      className="rounded-xl transition-all data-[active=true]:bg-primary/10 data-[active=true]:text-primary data-[active=true]:font-medium"
+                      className={menuButtonClassName}
                     >
                       <Link to="/dashboard/payments">
                         <FileText className="w-[18px] h-[18px]" />
@@ -463,7 +421,7 @@ export function AppSidebar() {
                     <SidebarMenuButton
                       asChild
                       isActive={isActive("/dashboard/allowances")}
-                      className="rounded-xl transition-all data-[active=true]:bg-primary/10 data-[active=true]:text-primary data-[active=true]:font-medium"
+                      className={menuButtonClassName}
                     >
                       <Link to="/dashboard/allowances">
                         <Gift className="w-[18px] h-[18px]" />
@@ -471,15 +429,11 @@ export function AppSidebar() {
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
-                </SidebarMenu>
-              </SidebarGroupContent>
-              <SidebarGroupContent>
-                <SidebarMenu>
                   <SidebarMenuItem>
                     <SidebarMenuButton
                       asChild
                       isActive={isActive("/dashboard/payroll-slip")}
-                      className="rounded-xl transition-all data-[active=true]:bg-primary/10 data-[active=true]:text-primary data-[active=true]:font-medium"
+                      className={menuButtonClassName}
                     >
                       <Link to="/dashboard/payroll-slip">
                         <Calculator className="w-[18px] h-[18px]" />
@@ -487,15 +441,11 @@ export function AppSidebar() {
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
-                </SidebarMenu>
-              </SidebarGroupContent>
-              <SidebarGroupContent>
-                <SidebarMenu>
                   <SidebarMenuItem>
                     <SidebarMenuButton
                       asChild
                       isActive={isActive("/dashboard/attendance/report")}
-                      className="rounded-xl transition-all data-[active=true]:bg-primary/10 data-[active=true]:text-primary data-[active=true]:font-medium"
+                      className={menuButtonClassName}
                     >
                       <Link to="/dashboard/attendance/report">
                         <CalendarDays className="w-[18px] h-[18px]" />
@@ -503,15 +453,11 @@ export function AppSidebar() {
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
-                </SidebarMenu>
-              </SidebarGroupContent>
-              <SidebarGroupContent>
-                <SidebarMenu>
                   <SidebarMenuItem>
                     <SidebarMenuButton
                       asChild
                       isActive={isActive("/dashboard/payments/report")}
-                      className="rounded-xl transition-all data-[active=true]:bg-primary/10 data-[active=true]:text-primary data-[active=true]:font-medium"
+                      className={menuButtonClassName}
                     >
                       <Link to="/dashboard/payments/report">
                         <FileText className="w-[18px] h-[18px]" />
@@ -526,9 +472,10 @@ export function AppSidebar() {
         )}
       </SidebarContent>
 
-      <SidebarFooter className="border-t border-border/40 p-3">
+      <SidebarFooter className="p-2 pt-0 gap-0">
+        <Separator className="mb-2 mt-1" />
         <div className="w-full flex items-center gap-2.5 p-1.5 h-auto">
-          <Avatar className="h-8 w-8">
+          <Avatar className="h-9.5 w-9.5">
             <AvatarFallback className="bg-primary/10 text-xs font-semibold text-primary uppercase">
               {user?.name
                 ? (user.name.charAt(0) + (user.name.split(" ").pop()?.charAt(0) || "")).substring(
