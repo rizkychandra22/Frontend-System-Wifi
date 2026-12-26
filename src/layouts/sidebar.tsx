@@ -42,6 +42,7 @@ import {
   MapPin,
   FileText,
   Wifi,
+  Receipt,
   ClipboardList,
   Briefcase,
   CalendarDays,
@@ -184,7 +185,7 @@ export function AppSidebar() {
             Beranda {user?.role}
           </SidebarGroupLabel>
 
-          {hasRole(["admin", "employee"]) && (
+          {hasRole(["admin", "employee", "customer"]) && (
             <SidebarGroupContent>
               <SidebarMenu>
                 <SidebarMenuItem>
@@ -232,6 +233,43 @@ export function AppSidebar() {
                       <Link to="/attendance/history">
                         <ClipboardList className="w-[18px] h-[18px]" />
                         <span className="text-[13px]">Riwayat Absensi</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                </SidebarMenu>
+              </SidebarGroupContent>
+            </>
+          )}
+
+          {hasRole("customer") && (
+            <>
+              <SidebarGroupContent>
+                <SidebarMenu>
+                  <SidebarMenuItem>
+                    <SidebarMenuButton
+                      asChild
+                      isActive={isActive("/subscriptions")}
+                      className="rounded-xl transition-all data-[active=true]:bg-primary/10 data-[active=true]:text-primary data-[active=true]:font-medium"
+                    >
+                      <Link to="/subscriptions">
+                        <Wifi className="w-[18px] h-[18px]" />
+                        <span className="text-[13px]">Paket Layanan</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                </SidebarMenu>
+              </SidebarGroupContent>
+              <SidebarGroupContent>
+                <SidebarMenu>
+                  <SidebarMenuItem>
+                    <SidebarMenuButton
+                      asChild
+                      isActive={isActive("/billing-history")}
+                      className="rounded-xl transition-all data-[active=true]:bg-primary/10 data-[active=true]:text-primary data-[active=true]:font-medium"
+                    >
+                      <Link to="/billing-history">
+                        <Receipt className="w-[18px] h-[18px]" />
+                        <span className="text-[13px]">Pembayaran</span>
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
