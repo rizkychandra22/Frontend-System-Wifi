@@ -19,14 +19,12 @@ const DashboardPage = lazy(() => import("@/pages/app/dashboard"));
 const UsersPage = lazy(() => import("@/pages/admin/users"));
 const WifiPackagesPage = lazy(() => import("@/pages/admin/wifi-package"));
 const PaymentsPage = lazy(() => import("@/pages/admin/payment"));
-const AdminAttendancePage = lazy(() => import("@/pages/admin/attendance"));
+const AttendancePage = lazy(() => import("@/pages/app/attendance-page"));
 const AdminOvertimePage = lazy(() => import("@/pages/admin/overtime"));
 const AdminAllowancePage = lazy(() => import("@/pages/admin/allowance"));
 const PayrollSlipPage = lazy(() => import("@/pages/admin/reports/employee/payroll-slip"));
 const PaymentsReportPage = lazy(() => import("@/pages/admin/reports/payment"));
 const AdminAttendanceReportPage = lazy(() => import("@/pages/admin/reports/attendance"));
-const AttendanceRecordPage = lazy(() => import("@/pages/employee/attendance-record"));
-const AttendanceHistoryPage = lazy(() => import("@/pages/employee/attendance-history"));
 const EmployeeCustomersPage = lazy(() => import("@/pages/employee/customers"));
 const EmployeeOvertimePage = lazy(() => import("@/pages/employee/overtime"));
 const EmployeeAllowancePage = lazy(() => import("@/pages/employee/allowance"));
@@ -93,7 +91,7 @@ function App() {
               <Route path="/dashboard/users" element={<UsersPage />} />
               <Route path="/dashboard/wifi-packages" element={<WifiPackagesPage />} />
               <Route path="/dashboard/payments" element={<PaymentsPage />} />
-              <Route path="/dashboard/attendance" element={<AdminAttendancePage />} />
+              <Route path="/dashboard/attendance" element={<AttendancePage />} />
               <Route path="/dashboard/overtime" element={<AdminOvertimePage />} />
               <Route path="/dashboard/allowances" element={<AdminAllowancePage />} />
               <Route path="/dashboard/payroll-slip" element={<PayrollSlipPage />} />
@@ -103,8 +101,11 @@ function App() {
 
             {/* Employee Routes */}
             <Route element={<ProtectedRouteGroup allowedRoles={["employee"]} />}>
-              <Route path="/attendance/record" element={<AttendanceRecordPage />} />
-              <Route path="/attendance/history" element={<AttendanceHistoryPage />} />
+              <Route path="/attendance/record" element={<AttendancePage />} />
+              <Route
+                path="/attendance/history"
+                element={<Navigate to="/attendance/record" replace />}
+              />
               <Route path="/employee/payments" element={<PaymentsPage />} />
               <Route path="/employee/add-customers" element={<EmployeeCustomersPage />} />
               <Route path="/employee/overtime" element={<EmployeeOvertimePage />} />

@@ -22,7 +22,7 @@ import { useCreateManualAttendance } from "@/hooks/use-attendance";
 import { useUsers } from "@/hooks/use-users";
 import type { CreateManualAttendanceInput } from "@/lib/api/attendance";
 
-interface ManualAttendanceFormData {
+interface InputFormData {
   userId: string;
   date: string;
   clockIn: string;
@@ -31,7 +31,7 @@ interface ManualAttendanceFormData {
   notes: string;
 }
 
-interface ManualAttendanceDialogProps {
+interface AttendanceInputProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }
@@ -49,7 +49,7 @@ function getJakartaDate(): string {
   return `${part("year")}-${part("month")}-${part("day")}`;
 }
 
-function getEmptyForm(): ManualAttendanceFormData {
+function getEmptyForm(): InputFormData {
   return {
     userId: "",
     date: getJakartaDate(),
@@ -60,10 +60,10 @@ function getEmptyForm(): ManualAttendanceFormData {
   };
 }
 
-export function ManualAttendanceDialog({ open, onOpenChange }: ManualAttendanceDialogProps) {
+export function AttendanceInput({ open, onOpenChange }: AttendanceInputProps) {
   const { users, isLoading: isLoadingUsers, errorMessage: usersError } = useUsers();
   const createMutation = useCreateManualAttendance();
-  const [formData, setFormData] = useState<ManualAttendanceFormData>(getEmptyForm);
+  const [formData, setFormData] = useState<InputFormData>(getEmptyForm);
   const [validationError, setValidationError] = useState("");
   const employees = users
     .filter((user) => user.role === "employee")
@@ -205,7 +205,7 @@ export function ManualAttendanceDialog({ open, onOpenChange }: ManualAttendanceD
               onValueChange={(status) =>
                 setFormData((current) => ({
                   ...current,
-                  status: status as ManualAttendanceFormData["status"],
+                  status: status as InputFormData["status"],
                 }))
               }
             >

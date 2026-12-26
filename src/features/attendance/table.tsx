@@ -20,7 +20,7 @@ import {
 } from "@/components/ui/dialog";
 import { Edit, Plus } from "lucide-react";
 import { useAttendanceHistory, useUpdateAttendance } from "@/hooks/use-attendance";
-import { ManualAttendanceDialog } from "@/features/attendance/manual-input-dialog";
+import { AttendanceInput } from "@/features/attendance/input";
 import { getUserData } from "@/lib/auth-utils";
 
 interface AttendanceTableProps {
@@ -406,7 +406,7 @@ export function AttendanceTable({ attendances }: AttendanceTableProps) {
         </DialogContent>
           </Dialog>
 
-          <ManualAttendanceDialog open={isManualDialogOpen} onOpenChange={setIsManualDialogOpen} />
+          <AttendanceInput open={isManualDialogOpen} onOpenChange={setIsManualDialogOpen} />
         </>
       )}
     </div>

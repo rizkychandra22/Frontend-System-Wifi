@@ -29,11 +29,9 @@ import {
   Users,
   Settings,
   LogOut,
-  MapPin,
   FileText,
   Wifi,
   Receipt,
-  ClipboardList,
   Briefcase,
   CalendarDays,
   Calculator,
@@ -205,24 +203,8 @@ export function AppSidebar() {
                       className="rounded-xl transition-all data-[active=true]:bg-primary/10 data-[active=true]:text-primary data-[active=true]:font-medium"
                     >
                       <Link to="/attendance/record">
-                        <MapPin className="w-[18px] h-[18px]" />
-                        <span className="text-[13px]">Rekap Absensi</span>
-                      </Link>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                </SidebarMenu>
-              </SidebarGroupContent>
-              <SidebarGroupContent>
-                <SidebarMenu>
-                  <SidebarMenuItem>
-                    <SidebarMenuButton
-                      asChild
-                      isActive={isActive("/attendance/history")}
-                      className="rounded-xl transition-all data-[active=true]:bg-primary/10 data-[active=true]:text-primary data-[active=true]:font-medium"
-                    >
-                      <Link to="/attendance/history">
-                        <ClipboardList className="w-[18px] h-[18px]" />
-                        <span className="text-[13px]">Riwayat Absensi</span>
+                        <CalendarDays className="w-[18px] h-[18px]" />
+                        <span className="text-[13px]">Data Absensi</span>
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
