@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useSearchParams, Navigate } from "react-router-dom";
 import { toast } from "sonner";
-import packageJson from "../../../package.json";
+import packageJson from "../../../../package.json";
 import { LoginForm } from "@/features/auth/login-form";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import logo from "@/assets/logo.png";
