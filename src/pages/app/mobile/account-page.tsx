@@ -11,7 +11,7 @@ import { LogoutAlertDialog } from "@/features/auth/logout-dialog";
 import { useUpdateProfile } from "@/hooks/use-profile";
 import { getUserData } from "@/lib/auth-utils";
 
-export default function CustomerAccountPage() {
+export default function AccountPage() {
   const [user, setUser] = useState(getUserData());
   const [isEditOpen, setIsEditOpen] = useState(false);
   const [form, setForm] = useState({

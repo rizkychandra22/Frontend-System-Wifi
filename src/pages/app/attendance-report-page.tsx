@@ -22,7 +22,7 @@ import {
 import { toast } from "sonner";
 import { extractLocalDate, formatLocalTime } from "@/lib/date-utils";
 
-export default function AdminAttendanceReportPage() {
+export default function AttendanceReportPage() {
   const { attendances = [], isLoading: isAttendanceLoading } = useAllAttendance();
   const { data: overtimes = [], isLoading: isOvertimeLoading } = useOvertimes();
   const currentUser = getUserData();

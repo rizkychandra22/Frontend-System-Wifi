@@ -11,23 +11,21 @@ import "./App.css";
 // Lazy Load (Public Web, Auth, Dashboard, Admin, Employee, Customer)
 const HomePage = lazy(() => import("@/pages/web/home-page"));
 const AboutPage = lazy(() => import("@/pages/web/about-page"));
-const SubscriptionPage = lazy(() => import("@/pages/web/subscription-page"));
 const ActivityPage = lazy(() => import("@/pages/web/activity-page"));
 const ContactPage = lazy(() => import("@/pages/web/contact-page"));
-const LoginPage = lazy(() => import("@/pages/app/auth/login"));
-const DashboardPage = lazy(() => import("@/pages/app/dashboard"));
+const LoginPage = lazy(() => import("@/pages/app/auth/login-page"));
+const DashboardPage = lazy(() => import("@/pages/app/dashboard-page"));
 const UserPage = lazy(() => import("@/pages/app/user-page"));
-const WifiPackagesPage = lazy(() => import("@/pages/admin/wifi-package"));
-const PaymentsPage = lazy(() => import("@/pages/admin/payment"));
+const WifiPackagesPage = lazy(() => import("@/pages/app/wifi-package-page"));
+const PaymentPage = lazy(() => import("@/pages/app/payment-page"));
 const AttendancePage = lazy(() => import("@/pages/app/attendance-page"));
 const OvertimePage = lazy(() => import("@/pages/app/overtime-page"));
 const AllowancePage = lazy(() => import("@/pages/app/allowance-page"));
 const PayrollPage = lazy(() => import("@/pages/app/payroll-page"));
-const PaymentsReportPage = lazy(() => import("@/pages/admin/reports/payment"));
-const AdminAttendanceReportPage = lazy(() => import("@/pages/admin/reports/attendance"));
-const CustomerSubscriptionsPage = lazy(() => import("@/pages/customer/subscriptions"));
-const CustomerBillingHistoryPage = lazy(() => import("@/pages/customer/billing-history"));
-const CustomerAccountPage = lazy(() => import("@/pages/app/mobile/account"));
+const PaymentReportPage = lazy(() => import("@/pages/app/payment-report-page"));
+const AttendanceReportPage = lazy(() => import("@/pages/app/attendance-report-page"));
+const SubscriptionPage = lazy(() => import("@/pages/app/subscription-page"));
+const AccountPage = lazy(() => import("@/pages/app/mobile/account-page"));
 
 // Protected Route Guard
 const ProtectedRouteGroup = ({ allowedRoles }: { allowedRoles: string[] }) => {
@@ -87,13 +85,13 @@ function App() {
             <Route element={<ProtectedRouteGroup allowedRoles={["admin"]} />}>
               <Route path="/dashboard/users" element={<UserPage />} />
               <Route path="/dashboard/wifi-packages" element={<WifiPackagesPage />} />
-              <Route path="/dashboard/payments" element={<PaymentsPage />} />
+              <Route path="/dashboard/payments" element={<PaymentPage />} />
               <Route path="/dashboard/attendance" element={<AttendancePage />} />
               <Route path="/dashboard/overtime" element={<OvertimePage />} />
               <Route path="/dashboard/allowances" element={<AllowancePage />} />
               <Route path="/dashboard/payroll-slip" element={<PayrollPage />} />
-              <Route path="/dashboard/payments/report" element={<PaymentsReportPage />} />
-              <Route path="/dashboard/attendance/report" element={<AdminAttendanceReportPage />} />
+              <Route path="/dashboard/payments/report" element={<PaymentReportPage />} />
+              <Route path="/dashboard/attendance/report" element={<AttendanceReportPage />} />
             </Route>
 
             {/* Employee Routes */}
@@ -103,7 +101,7 @@ function App() {
                 path="/attendance/history"
                 element={<Navigate to="/attendance/record" replace />}
               />
-              <Route path="/employee/payments" element={<PaymentsPage />} />
+              <Route path="/employee/payments" element={<PaymentPage />} />
               <Route path="/employee/add-customers" element={<UserPage />} />
               <Route path="/employee/overtime" element={<OvertimePage />} />
               <Route path="/employee/allowances" element={<AllowancePage />} />
@@ -112,9 +110,9 @@ function App() {
 
             {/* Customer Routes */}
             <Route element={<ProtectedRouteGroup allowedRoles={["customer"]} />}>
-              <Route path="/subscriptions" element={<CustomerSubscriptionsPage />} />
-              <Route path="/billing-history" element={<CustomerBillingHistoryPage />} />
-              <Route path="/account" element={<CustomerAccountPage />} />
+              <Route path="/subscriptions" element={<SubscriptionPage />} />
+              <Route path="/billing-history" element={<PaymentPage />} />
+              <Route path="/account" element={<AccountPage />} />
             </Route>
           </Route>
         </Routes>

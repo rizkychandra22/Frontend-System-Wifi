@@ -7,7 +7,7 @@ import { parseErrorMessage, type ApiErrorResponse } from "@/lib/api-error";
 import { CustomerSubscriptions } from "@/features/subscriptions/customer-subscriptions";
 import { AxiosError } from "axios";
 
-export default function CustomerSubscriptionsPage() {
+export default function SubscriptionPage() {
   const [subscription, setSubscription] = useState<Subscription | null>(null);
   const [availablePackages, setAvailablePackages] = useState<WifiPackage[]>([]);
   const [error, setError] = useState<string | null>(null);

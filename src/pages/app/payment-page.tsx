@@ -1,4 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import type { AxiosError } from "axios";
+import { getUser, getUserData } from "@/lib/auth-utils";
+import { paymentApi, type Payment } from "@/lib/api/payment";
+import { parseErrorMessage, type ApiErrorResponse } from "@/lib/api-error";
+import { PaymentDetail } from "@/features/payment/detail";
+import { CustomerPaymentSubmission } from "@/features/payment/customer-payment-submission";
 import { useAllPayments } from "@/hooks/use-payments";
 import { useAllSubscriptions } from "@/hooks/use-subscriptions";
 import { Input } from "@/components/ui/input";
@@ -14,7 +20,63 @@ import {
 import { Button as UIButton } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
-export default function PaymentsPage() {
+export default function PaymentPage() {
+  const isCustomer = getUserData()?.role?.toLowerCase() === "customer";
+
+  return isCustomer ? <CustomerPaymentsPage /> : <ManagedPaymentsPage />;
+}
+
+function CustomerPaymentsPage() {
+  const [payments, setPayments] = useState<Payment[]>([]);
+  const [error, setError] = useState<string | null>(null);
+  const [selectedPayment, setSelectedPayment] = useState<Payment | null>(null);
+
+  useEffect(() => {
+    const fetchPayments = async () => {
+      try {
+        const user = getUser();
+        if (!user) {
+          setError("Silakan login kembali");
+          return;
+        }
+
+        const data = await paymentApi.getCustomerPayments(user.id);
+        setPayments(data);
+      } catch (err) {
+        setError(parseErrorMessage(err as AxiosError<ApiErrorResponse>));
+      }
+    };
+
+    void fetchPayments();
+  }, []);
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <h2 className="text-2xl font-bold tracking-tight">Riwayat Pembayaran</h2>
+        <p className="text-sm text-muted-foreground">
+          Daftar riwayat tagihan dan pembayaran paket WiFi Anda.
+        </p>
+      </div>
+
+      <CustomerPaymentSubmission />
+
+      {error ? (
+        <div className="rounded-lg bg-destructive/10 p-4 text-destructive">{error}</div>
+      ) : (
+        <PaymentTable payments={payments} onView={setSelectedPayment} />
+      )}
+
+      <PaymentDetail
+        payment={selectedPayment}
+        isOpen={!!selectedPayment}
+        onOpenChange={(open) => !open && setSelectedPayment(null)}
+      />
+    </div>
+  );
+}
+
+function ManagedPaymentsPage() {
   const { data: payments = [] } = useAllPayments();
   const { subscriptions = [] } = useAllSubscriptions();
 

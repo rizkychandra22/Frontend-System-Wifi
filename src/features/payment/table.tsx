@@ -1,13 +1,15 @@
 import { type Payment } from "@/lib/api/payment";
 import { Button } from "@/components/ui/button";
-import { ReceiptText } from "lucide-react";
+import { Edit, ReceiptText, Trash2 } from "lucide-react";
 
-interface PaymentUserTableProps {
+interface PaymentTableProps {
   payments: Payment[];
   onView: (payment: Payment) => void;
+  onEdit?: (payment: Payment) => void;
+  onDelete?: (payment: Payment) => void;
 }
 
-export function PaymentUserTable({ payments, onView }: PaymentUserTableProps) {
+export function PaymentTable({ payments, onView, onEdit, onDelete }: PaymentTableProps) {
   const getStatusBadge = (status: string) => {
     switch (status.toLowerCase()) {
       case "paid":
@@ -115,15 +117,39 @@ export function PaymentUserTable({ payments, onView }: PaymentUserTableProps) {
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">{getStatusBadge(payment.status)}</td>
                   <td className="px-6 py-4 whitespace-nowrap">
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className="h-8 text-xs flex items-center gap-1.5"
-                      onClick={() => onView(payment)}
-                    >
-                      <ReceiptText className="w-3.5 h-3.5" />
-                      Detail
-                    </Button>
+                    <div className="flex items-center gap-2">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="h-8 text-xs flex items-center gap-1.5"
+                        onClick={() => onView(payment)}
+                      >
+                        <ReceiptText className="w-3.5 h-3.5" />
+                        Detail
+                      </Button>
+                      {onEdit && (
+                        <Button
+                          variant="outline"
+                          size="icon"
+                          className="h-8 w-8 text-blue-500 hover:text-blue-600"
+                          onClick={() => onEdit(payment)}
+                          title="Edit invoice"
+                        >
+                          <Edit className="h-4 w-4" />
+                        </Button>
+                      )}
+                      {onDelete && (
+                        <Button
+                          variant="outline"
+                          size="icon"
+                          className="h-8 w-8 text-destructive hover:text-destructive"
+                          onClick={() => onDelete(payment)}
+                          title="Hapus invoice"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                      )}
+                    </div>
                   </td>
                 </tr>
               ))

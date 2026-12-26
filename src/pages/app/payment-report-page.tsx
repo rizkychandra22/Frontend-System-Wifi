@@ -17,7 +17,7 @@ import { format } from "date-fns";
 import { generatePaymentsReportPDF } from "@/features/payment/utils/generate-report-pdf";
 import { toast } from "sonner";
 
-export default function PaymentsReportPage() {
+export default function PaymentReportPage() {
   const { data: payments = [], isLoading } = useAllPayments();
   const currentUser = getUserData();
 
