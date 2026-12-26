@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { Plus, Search } from "lucide-react";
+import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { SearchKeyword } from "@/components/common/search-keyword";
+import { Separator } from "@/components/ui/separator";
 import { OvertimeActions, type ActionState } from "@/features/overtime/actions";
 import { OvertimeTable } from "@/features/overtime/table";
 import { useOvertimes } from "@/hooks/use-overtimes";
@@ -25,37 +26,34 @@ export default function OvertimePage() {
   });
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h2 className="text-2xl font-bold tracking-tight text-foreground">
-          {isAdmin ? "Data Lembur" : "Pengajuan Lembur"}
-        </h2>
-        <p className="text-sm text-muted-foreground">
-          {isAdmin
-            ? "Kelola data pengajuan lembur karyawan."
-            : "Ajukan form lembur dan lihat riwayat kerja lembur Anda."}
-        </p>
+    <div className="space-y-4">
+      <div className="space-y-6">
+        <div>
+          <h2 className="text-2xl font-bold tracking-tight text-foreground">
+            {isAdmin ? "Data Lembur" : "Pengajuan Lembur"}
+          </h2>
+          <p className="text-sm text-muted-foreground">
+            {isAdmin
+              ? "Kelola data pengajuan lembur karyawan."
+              : "Ajukan form lembur dan lihat riwayat kerja lembur Anda."}
+          </p>
+        </div>
+        <Separator className="bg-border/70" />
       </div>
 
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <div className="relative w-full lg:w-80">
-          <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
-          <Input
-            placeholder={
-              isAdmin
-                ? "Cari pekerjaan atau nama karyawan..."
-                : "Cari berdasarkan pekerjaan..."
-            }
-            value={searchQuery}
-            onChange={(event) => setSearchQuery(event.target.value)}
-            className="h-8 rounded-lg border border-border/60 bg-muted/50 pl-9 text-[13px] shadow-none transition-colors focus:bg-background"
-          />
-        </div>
+        <SearchKeyword
+          placeholder={
+            isAdmin ? "Cari pekerjaan atau nama karyawan..." : "Cari berdasarkan pekerjaan..."
+          }
+          value={searchQuery}
+          onChange={setSearchQuery}
+        />
 
         <Button
           size="sm"
           onClick={() => setActionState({ type: "add", overtime: null })}
-          className="h-8 w-full shrink-0 rounded-lg px-3.5 text-[13px] font-medium shadow-sm sm:w-auto"
+          className="h-9 w-full shrink-0 rounded-md px-3.5 text-[13px] font-medium shadow-sm lg:w-40"
         >
           <Plus className="mr-1 h-3.5 w-3.5" />
           Buat Lembur

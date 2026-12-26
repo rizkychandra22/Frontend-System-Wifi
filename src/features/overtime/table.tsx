@@ -1,13 +1,11 @@
-import { Eye, Edit, Trash2 } from "lucide-react";
+import { useMemo } from "react";
+import { ArrowUpDown, Edit, Eye, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
+  DataTable,
+  type DataTableColumn,
+  type DataTableColumnDef,
+} from "@/components/common/data-table";
 import type { Overtime } from "@/lib/api/overtime";
 import { getUserData } from "@/lib/auth-utils";
 import { formatShortDate, formatLocalTime } from "@/lib/date-utils";
@@ -20,86 +18,160 @@ interface OvertimeTableProps {
 }
 
 export function OvertimeTable({ overtimes, onView, onEdit, onDelete }: OvertimeTableProps) {
-  const user = getUserData();
-  const isAdmin = user?.role === "admin";
+  const isAdmin = getUserData()?.role?.toLowerCase() === "admin";
+
+  const columns = useMemo<DataTableColumnDef<Overtime>[]>(
+    () => [
+      ...(isAdmin
+        ? [
+            {
+              id: "employee",
+              accessorFn: (overtime: Overtime) => overtime.user?.name || "-",
+              header: ({ column }: { column: DataTableColumn<Overtime> }) => (
+                <Button
+                  variant="ghost"
+                  className="-ml-4 text-sm font-semibold text-muted-foreground hover:bg-transparent hover:text-primary"
+                  onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+                >
+                  Karyawan <ArrowUpDown className="ml-2 h-4 w-4" />
+                </Button>
+              ),
+              cell: ({ row }: { row: { original: Overtime } }) => (
+                <span className="whitespace-nowrap text-sm font-medium text-foreground">
+                  {row.original.user?.name || "-"}
+                </span>
+              ),
+            },
+          ]
+        : []),
+      {
+        accessorKey: "date",
+        header: ({ column }: { column: DataTableColumn<Overtime> }) => (
+          <Button
+            variant="ghost"
+            className="-ml-4 text-sm font-semibold text-muted-foreground hover:bg-transparent hover:text-primary"
+            onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+          >
+            Tanggal <ArrowUpDown className="ml-2 h-4 w-4" />
+          </Button>
+        ),
+        cell: ({ row }: { row: { original: Overtime } }) => (
+          <span className="whitespace-nowrap text-sm text-foreground">
+            {formatShortDate(row.original.date)}
+          </span>
+        ),
+      },
+      {
+        accessorKey: "title",
+        header: ({ column }: { column: DataTableColumn<Overtime> }) => (
+          <Button
+            variant="ghost"
+            className="-ml-4 text-sm font-semibold text-muted-foreground hover:bg-transparent hover:text-primary"
+            onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+          >
+            Pekerjaan <ArrowUpDown className="ml-2 h-4 w-4" />
+          </Button>
+        ),
+        cell: ({ row }: { row: { original: Overtime } }) => (
+          <span className="block max-w-[240px] truncate text-sm font-medium text-foreground" title={row.original.title}>
+            {row.original.title}
+          </span>
+        ),
+      },
+      {
+        id: "time",
+        accessorFn: (overtime: Overtime) => `${overtime.start_time} ${overtime.end_time}`,
+        header: ({ column }: { column: DataTableColumn<Overtime> }) => (
+          <Button
+            variant="ghost"
+            className="-ml-4 text-sm font-semibold text-muted-foreground hover:bg-transparent hover:text-primary"
+            onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+          >
+            Waktu <ArrowUpDown className="ml-2 h-4 w-4" />
+          </Button>
+        ),
+        cell: ({ row }: { row: { original: Overtime } }) => (
+          <span className="whitespace-nowrap text-sm text-foreground">
+            {formatLocalTime(row.original.start_time)} - {formatLocalTime(row.original.end_time)}
+          </span>
+        ),
+      },
+      ...(isAdmin
+        ? [
+            {
+              accessorKey: "price",
+              header: ({ column }: { column: DataTableColumn<Overtime> }) => (
+                <Button
+                  variant="ghost"
+                  className="-ml-4 text-sm font-semibold text-muted-foreground hover:bg-transparent hover:text-primary"
+                  onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+                >
+                  Tarif <ArrowUpDown className="ml-2 h-4 w-4" />
+                </Button>
+              ),
+              cell: ({ row }: { row: { original: Overtime } }) => (
+                <span className="whitespace-nowrap text-sm font-medium text-foreground">
+                  Rp {Math.round(row.original.price || 0).toLocaleString("id-ID")}
+                </span>
+              ),
+            },
+          ]
+        : []),
+      {
+        id: "actions",
+        header: () => <div className="text-right text-sm font-semibold">Aksi</div>,
+        cell: ({ row }: { row: { original: Overtime } }) => {
+          const overtime = row.original;
+          return (
+            <div className="flex justify-end gap-2">
+              <Button
+                variant="outline"
+                size="icon"
+                className="h-8 w-8 text-slate-500 hover:bg-slate-50 hover:text-slate-600 dark:hover:bg-slate-800"
+                onClick={() => onView(overtime)}
+                title="Lihat Detail"
+                aria-label={`Lihat lembur ${overtime.title}`}
+              >
+                <Eye className="h-4 w-4" />
+              </Button>
+              {isAdmin && (
+                <Button
+                  variant="outline"
+                  size="icon"
+                  className="h-8 w-8 text-blue-500 hover:bg-blue-50 hover:text-blue-600 dark:hover:bg-blue-950"
+                  onClick={() => onEdit(overtime)}
+                  title="Edit"
+                  aria-label={`Edit lembur ${overtime.title}`}
+                >
+                  <Edit className="h-4 w-4" />
+                </Button>
+              )}
+              <Button
+                variant="outline"
+                size="icon"
+                className="h-8 w-8 text-destructive hover:bg-destructive/10 hover:text-destructive"
+                onClick={() => onDelete(overtime)}
+                title="Hapus"
+                aria-label={`Hapus lembur ${overtime.title}`}
+              >
+                <Trash2 className="h-4 w-4" />
+              </Button>
+            </div>
+          );
+        },
+        enableSorting: false,
+      },
+    ],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [],
+  );
 
   return (
-    <div className="rounded-xl border bg-card overflow-hidden shadow-sm">
-      <Table>
-        <TableHeader>
-          <TableRow className="bg-muted/50 hover:bg-muted/50">
-            {isAdmin && <TableHead>Karyawan</TableHead>}
-            <TableHead>Tanggal</TableHead>
-            <TableHead>Pekerjaan</TableHead>
-            <TableHead>Waktu</TableHead>
-            {isAdmin && <TableHead>Tarif</TableHead>}
-            <TableHead className="text-right">Aksi</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {overtimes.length === 0 ? (
-            <TableRow>
-              <TableCell
-                colSpan={isAdmin ? 6 : 4}
-                className="text-center py-6 text-muted-foreground"
-              >
-                Belum ada data lembur
-              </TableCell>
-            </TableRow>
-          ) : (
-            overtimes.map((ot) => (
-              <TableRow key={ot.id}>
-                {isAdmin && <TableCell className="font-medium">{ot.user?.name}</TableCell>}
-                <TableCell className="whitespace-nowrap">{formatShortDate(ot.date)}</TableCell>
-                <TableCell className="max-w-[200px] truncate" title={ot.title}>
-                  {ot.title}
-                </TableCell>
-                <TableCell className="whitespace-nowrap">
-                  {formatLocalTime(ot.start_time)} - {formatLocalTime(ot.end_time)}
-                </TableCell>
-                {isAdmin && (
-                  <TableCell className="font-medium text-primary whitespace-nowrap">
-                    Rp {Math.round(ot.price || 0).toLocaleString("id-ID")}
-                  </TableCell>
-                )}
-                <TableCell className="text-right">
-                  <div className="flex justify-end gap-2">
-                    <Button
-                      variant="outline"
-                      size="icon"
-                      className="h-8 w-8 text-slate-500 hover:text-slate-600 hover:bg-slate-50 dark:hover:bg-slate-800"
-                      onClick={() => onView(ot)}
-                      title="Lihat Detail"
-                    >
-                      <Eye className="h-4 w-4" />
-                    </Button>
-                    {isAdmin && (
-                      <Button
-                        variant="outline"
-                        size="icon"
-                        className="h-8 w-8 text-blue-500 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-950"
-                        onClick={() => onEdit(ot)}
-                        title="Edit"
-                      >
-                        <Edit className="h-4 w-4" />
-                      </Button>
-                    )}
-                    <Button
-                      variant="outline"
-                      size="icon"
-                      className="h-8 w-8 text-destructive hover:text-destructive hover:bg-destructive/10"
-                      onClick={() => onDelete(ot)}
-                      title="Hapus"
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </Button>
-                  </div>
-                </TableCell>
-              </TableRow>
-            ))
-          )}
-        </TableBody>
-      </Table>
-    </div>
+    <DataTable
+      columns={columns}
+      data={overtimes}
+      showSearch={false}
+      paginationLabels={{ noResults: "Belum ada data lembur." }}
+    />
   );
 }
