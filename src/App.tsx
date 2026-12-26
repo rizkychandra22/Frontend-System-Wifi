@@ -15,7 +15,7 @@ const SubscriptionPage = lazy(() => import("@/pages/web/subscription-page"));
 const ActivityPage = lazy(() => import("@/pages/web/activity-page"));
 const ContactPage = lazy(() => import("@/pages/web/contact-page"));
 const LoginPage = lazy(() => import("@/pages/auth/login"));
-const DashboardPage = lazy(() => import("@/pages/dashboard"));
+const DashboardPage = lazy(() => import("@/pages/app/dashboard"));
 const UsersPage = lazy(() => import("@/pages/admin/users"));
 const WifiPackagesPage = lazy(() => import("@/pages/admin/wifi-package"));
 const PaymentsPage = lazy(() => import("@/pages/admin/payment"));
