@@ -28,7 +28,7 @@ export default function WifiPackagesPage() {
           <h2 className="text-2xl font-bold tracking-tight text-foreground">Data Paket WiFi</h2>
           <p className="text-muted-foreground text-sm">Kelola paket layanan WiFi.</p>
         </div>
-        <Separator className="bg-border/70" />
+        <Separator />
       </div>
 
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">

@@ -17,7 +17,7 @@ import {
   SubscriptionActions,
   type SubscriptionActionState,
 } from "@/features/subscription/actions";
-import { Button as UIButton } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 export default function PaymentPage() {
@@ -176,23 +176,23 @@ function ManagedPaymentsPage() {
 
           <div className="flex flex-row flex-wrap sm:flex-nowrap items-center gap-2 w-full lg:w-auto">
             {activeTab === "subscriptions" ? (
-              <UIButton
+              <Button
                 size="sm"
                 onClick={() => setSubAction({ type: "add", subscription: null })}
                 className="h-8 px-3.5 rounded-lg text-[13px] font-medium shrink-0 shadow-sm w-full sm:w-auto flex-none"
               >
                 <Plus className="h-3.5 w-3.5 mr-1" />
-                Tambah Langganan
-              </UIButton>
+                Langganan
+              </Button>
             ) : activeTab === "history" ? (
-              <UIButton
+              <Button
                 size="sm"
                 onClick={() => setPaymentAction({ type: "add", payment: null })}
                 className="h-8 px-3.5 rounded-lg text-[13px] font-medium shrink-0 shadow-sm w-full sm:w-auto flex-none"
               >
                 <Plus className="h-3.5 w-3.5 mr-1" />
-                Tambah Pembayaran
-              </UIButton>
+                 Buat Invoice
+              </Button>
             ) : null}
           </div>
         </div>

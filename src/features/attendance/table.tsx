@@ -324,7 +324,7 @@ export function AttendanceTable({ attendances }: AttendanceTableProps) {
 
   return (
     <div className="space-y-4">
-      <Separator className="bg-border/70" />
+      <Separator />
       <DataTable
         columns={columns}
         data={filteredAttendances}
@@ -368,7 +368,7 @@ export function AttendanceTable({ attendances }: AttendanceTableProps) {
                 className="col-span-2 h-9 w-full rounded-md text-xs font-medium shadow-sm lg:col-span-1 lg:w-40"
               >
                 <Plus className="mr-1.5 h-4 w-4" />
-                Input Absen
+                Absen Manual
               </Button>
             )}
           </div>

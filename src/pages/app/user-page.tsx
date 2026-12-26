@@ -64,7 +64,7 @@ export default function UserPage() {
               : "Kelola daftar pelanggan yang Anda tambahkan ke dalam sistem."}
           </p>
         </div>
-        {!isAdmin && <Separator className="bg-border/70" />}
+        {!isAdmin && <Separator />}
       </div>
 
       {errorMessage && (
@@ -107,7 +107,7 @@ export default function UserPage() {
           className="h-9 w-full shrink-0 rounded-md px-3.5 text-[13px] font-medium shadow-sm lg:w-40"
         >
           <Plus className="mr-1 h-3.5 w-3.5" />
-          Tambah {targetRole === "employee" ? "Karyawan" : "Pelanggan"}
+          {targetRole === "employee" ? "Karyawan" : "Pelanggan"}
         </Button>
       </div>
 

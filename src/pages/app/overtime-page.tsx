@@ -38,7 +38,7 @@ export default function OvertimePage() {
               : "Ajukan form lembur dan lihat riwayat kerja lembur Anda."}
           </p>
         </div>
-        <Separator className="bg-border/70" />
+        <Separator />
       </div>
 
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
