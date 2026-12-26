@@ -24,7 +24,7 @@ export default function AdminOvertimePage() {
     <div className="space-y-6">
       <div className="flex justify-between items-center">
         <div>
-          <h2 className="text-2xl font-bold tracking-tight text-foreground">Data Lemburan</h2>
+          <h2 className="text-2xl font-bold tracking-tight text-foreground">Data Lembur</h2>
           <p className="text-muted-foreground text-sm">Kelola data pengajuan lembur karyawan.</p>
         </div>
       </div>

@@ -1,4 +1,4 @@
-import { useAttendanceHistory } from "@/hooks/use-attendance";
+import { type AttendanceRecord } from "@/lib/api/attendance";
 import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import {
@@ -8,15 +8,82 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
+import { Edit, Plus } from "lucide-react";
+import { useAttendanceHistory, useUpdateAttendance } from "@/hooks/use-attendance";
+import { ManualAttendanceDialog } from "@/features/attendance/manual-input-dialog";
+import { getUserData } from "@/lib/auth-utils";
 
-export function AttendanceHistory() {
-  const { history } = useAttendanceHistory();
+interface AttendanceHistoryTableProps {
+  attendances?: AttendanceRecord[];
+}
+
+export function AttendanceHistoryTable({ attendances }: AttendanceHistoryTableProps) {
+  const role = getUserData()?.role?.toLowerCase();
+  const isAdmin = role === "admin";
+  const isEmployee = role === "employee";
+  const { history } = useAttendanceHistory({ enabled: isEmployee });
+  const records = isAdmin ? (attendances ?? []) : history;
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
   const [statusFilter, setStatusFilter] = useState("Semua Status");
   const [gradeFilter, setGradeFilter] = useState("Semua Grade");
 
-  const filteredHistory = history.filter((record) => {
+  // Edit Modal State
+  const [editingRecord, setEditingRecord] = useState<AttendanceRecord | null>(null);
+  const [clockInTime, setClockInTime] = useState("");
+  const [clockOutTime, setClockOutTime] = useState("");
+  const [notes, setNotes] = useState("");
+  const [isManualDialogOpen, setIsManualDialogOpen] = useState(false);
+
+  const updateMutation = useUpdateAttendance();
+
+  const formatTimeToInputValue = (isoStr: string | null) => {
+    if (!isoStr) return "";
+    try {
+      const d = new Date(isoStr);
+      if (isNaN(d.getTime())) return "";
+      const hours = String(d.getHours()).padStart(2, "0");
+      const minutes = String(d.getMinutes()).padStart(2, "0");
+      return `${hours}:${minutes}`;
+    } catch {
+      return "";
+    }
+  };
+
+  const handleOpenEdit = (record: AttendanceRecord) => {
+    setEditingRecord(record);
+    setClockInTime(formatTimeToInputValue(record.clock_in));
+    setClockOutTime(formatTimeToInputValue(record.clock_out));
+    setNotes(record.notes || "");
+  };
+
+  const handleSaveEdit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editingRecord) return;
+
+    await updateMutation.mutateAsync({
+      id: editingRecord.id,
+      data: {
+        clock_in: clockInTime.trim() || null,
+        clock_out: clockOutTime.trim() || null,
+        notes: notes.trim() || null,
+      },
+    });
+
+    setEditingRecord(null);
+  };
+
+  const filteredAttendances = records.filter((record) => {
     if (startDate && record.date < startDate) return false;
     if (endDate && record.date > endDate) return false;
     if (statusFilter !== "Semua Status" && record.status !== statusFilter) return false;
@@ -88,20 +155,33 @@ export function AttendanceHistory() {
           </div>
         </div>
 
-        <div className="flex items-center gap-2 w-full sm:w-auto">
-          <Input
-            type="date"
-            value={startDate}
-            onChange={(e) => setStartDate(e.target.value)}
-            className="h-9 w-full sm:w-36 text-xs flex-1"
-          />
-          <span className="text-muted-foreground text-sm shrink-0">-</span>
-          <Input
-            type="date"
-            value={endDate}
-            onChange={(e) => setEndDate(e.target.value)}
-            className="h-9 w-full sm:w-36 text-xs flex-1"
-          />
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto">
+          <div className="flex items-center gap-2 w-full sm:w-auto">
+            <Input
+              type="date"
+              value={startDate}
+              onChange={(e) => setStartDate(e.target.value)}
+              className="h-9 w-full sm:w-36 text-xs flex-1"
+            />
+            <span className="text-muted-foreground text-sm shrink-0">-</span>
+            <Input
+              type="date"
+              value={endDate}
+              onChange={(e) => setEndDate(e.target.value)}
+              className="h-9 w-full sm:w-36 text-xs flex-1"
+            />
+          </div>
+          {isAdmin && (
+            <Button
+              type="button"
+              size="sm"
+              onClick={() => setIsManualDialogOpen(true)}
+              className="h-9 w-full sm:w-auto shrink-0 rounded-lg text-xs font-medium shadow-sm"
+            >
+              <Plus className="mr-1.5 h-4 w-4" />
+              Input Absen
+            </Button>
+          )}
         </div>
       </div>
 
@@ -110,24 +190,39 @@ export function AttendanceHistory() {
           <table className="w-full text-sm text-left">
             <thead className="bg-muted/50 text-muted-foreground border-b">
               <tr>
+                {isAdmin && <th className="px-4 py-2.5 font-medium text-sm">Karyawan</th>}
                 <th className="px-4 py-2.5 font-medium text-sm">Tanggal</th>
                 <th className="px-4 py-2.5 font-medium text-sm">Absen Masuk</th>
                 <th className="px-4 py-2.5 font-medium text-sm">Absen Keluar</th>
                 <th className="px-4 py-2.5 font-medium text-sm">Grade</th>
                 <th className="px-4 py-2.5 font-medium text-sm min-w-[250px]">Keterangan</th>
                 <th className="px-4 py-2.5 font-medium text-sm">Status</th>
+                {isAdmin && <th className="px-4 py-2.5 font-medium text-sm text-center">Aksi</th>}
               </tr>
             </thead>
             <tbody>
-              {filteredHistory.length === 0 ? (
+              {filteredAttendances.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="px-6 py-8 text-center text-muted-foreground">
+                  <td
+                    colSpan={isAdmin ? 8 : 6}
+                    className="px-6 py-8 text-center text-muted-foreground"
+                  >
                     Belum ada riwayat absen
                   </td>
                 </tr>
               ) : (
-                filteredHistory.map((record) => (
+                filteredAttendances.map((record) => (
                   <tr key={record.id} className="border-b last:border-0 hover:bg-muted/30">
+                    {isAdmin && (
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div className="font-medium text-foreground">
+                          {record.user?.name || "Unknown"}
+                        </div>
+                        <div className="text-xs text-muted-foreground">
+                          {record.user?.phone || "-"}
+                        </div>
+                      </td>
+                    )}
                     <td className="px-6 py-4 whitespace-nowrap">
                       {new Date(record.date).toLocaleDateString("id-ID", {
                         weekday: "long",
@@ -177,6 +272,19 @@ export function AttendanceHistory() {
                         {record.status}
                       </span>
                     </td>
+                    {isAdmin && (
+                      <td className="px-6 py-4 whitespace-nowrap text-center">
+                        <Button
+                          variant="outline"
+                          size="icon"
+                          className="h-8 w-8 text-blue-500 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-950"
+                          onClick={() => handleOpenEdit(record)}
+                          title="Edit"
+                        >
+                          <Edit className="h-4 w-4" />
+                        </Button>
+                      </td>
+                    )}
                   </tr>
                 ))
               )}
@@ -184,6 +292,123 @@ export function AttendanceHistory() {
           </table>
         </div>
       </div>
+
+      {isAdmin && (
+        <>
+          {/* Dialog Edit Jam Kehadiran */}
+          <Dialog open={!!editingRecord} onOpenChange={(open) => !open && setEditingRecord(null)}>
+        <DialogContent className="max-w-lg w-[95%] sm:w-full max-h-[90vh] overflow-y-auto no-scrollbar">
+          <DialogHeader>
+            <DialogTitle>Ubah Jam Kehadiran Karyawan</DialogTitle>
+            <DialogDescription>
+              Sesuaikan jam absen masuk dan pulang karyawan jika terjadi server down atau kendala
+              teknis.
+            </DialogDescription>
+          </DialogHeader>
+
+          {editingRecord && (
+            <form onSubmit={handleSaveEdit} className="space-y-4 py-2">
+              {/* Employee & Date Info Card */}
+              <div className="bg-muted/40 border border-border/60 rounded-xl p-3.5 space-y-1.5 text-xs">
+                <div className="flex justify-between items-center">
+                  <span className="text-muted-foreground">Karyawan:</span>
+                  <span className="font-bold text-foreground">
+                    {editingRecord.user?.name || "Unknown"}
+                  </span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-muted-foreground">No. Telepon:</span>
+                  <span className="font-medium text-foreground">
+                    {editingRecord.user?.phone || "-"}
+                  </span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-muted-foreground">Tanggal Absensi:</span>
+                  <span className="font-bold text-foreground">
+                    {new Date(editingRecord.date).toLocaleDateString("id-ID", {
+                      weekday: "long",
+                      year: "numeric",
+                      month: "long",
+                      day: "numeric",
+                    })}
+                  </span>
+                </div>
+              </div>
+
+              {/* Jam Masuk & Jam Keluar */}
+              <div className="grid grid-cols-2 gap-3">
+                <div className="space-y-1.5">
+                  <Label htmlFor="clockIn" className="text-xs font-semibold">
+                    Jam Absen Masuk
+                  </Label>
+                  <Input
+                    id="clockIn"
+                    type="time"
+                    value={clockInTime}
+                    onChange={(e) => setClockInTime(e.target.value)}
+                    className="h-9 text-xs"
+                  />
+                  <p className="text-[11px] text-muted-foreground">Format: HH:mm (contoh: 08:00)</p>
+                </div>
+
+                <div className="space-y-1.5">
+                  <Label htmlFor="clockOut" className="text-xs font-semibold">
+                    Jam Absen Keluar
+                  </Label>
+                  <Input
+                    id="clockOut"
+                    type="time"
+                    value={clockOutTime}
+                    onChange={(e) => setClockOutTime(e.target.value)}
+                    className="h-9 text-xs"
+                  />
+                  <p className="text-[11px] text-muted-foreground">Format: HH:mm (contoh: 17:00)</p>
+                </div>
+              </div>
+
+              {/* Notes */}
+              <div className="space-y-1.5">
+                <Label htmlFor="editNotes" className="text-xs font-semibold">
+                  Keterangan / Catatan Penyesuaian
+                </Label>
+                <Textarea
+                  id="editNotes"
+                  placeholder="Contoh: Server down, jam masuk disesuaikan admin ke 08:00"
+                  value={notes}
+                  onChange={(e) => setNotes(e.target.value)}
+                  className="text-xs min-h-[70px] resize-none"
+                />
+              </div>
+
+              {/* Form Buttons */}
+              <div className="flex justify-end gap-2 pt-2">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setEditingRecord(null)}
+                  disabled={updateMutation.isPending}
+                  className="h-8 text-xs px-3"
+                >
+                  Batal
+                </Button>
+                <Button
+                  type="submit"
+                  size="sm"
+                  disabled={updateMutation.isPending}
+                  className="h-8 text-xs px-4"
+                >
+                  {updateMutation.isPending ? "Menyimpan..." : "Simpan Perubahan"}
+                </Button>
+              </div>
+            </form>
+          )}
+        </DialogContent>
+          </Dialog>
+
+          <ManualAttendanceDialog open={isManualDialogOpen} onOpenChange={setIsManualDialogOpen} />
+        </>
+      )}
     </div>
   );
 }
