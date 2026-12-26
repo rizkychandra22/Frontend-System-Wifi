@@ -1,4 +1,4 @@
-import { AttendanceHistory } from "@/features/attendance/components/table-history";
+import { AttendanceHistory } from "@/features/attendance/table-history";
 
 export default function AttendanceHistoryPage() {
   return (

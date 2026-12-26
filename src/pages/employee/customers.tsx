@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Plus, Search } from "lucide-react";
 
-import { useUsers } from "@/features/user/hooks/use-users";
-import { UserTable } from "@/features/user/components/table";
-import { UserActions, type ActionState } from "@/features/user/components/actions";
+import { useUsers } from "@/hooks/use-users";
+import { UserTable } from "@/features/user/table";
+import { UserActions, type ActionState } from "@/features/user/actions";
 
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";

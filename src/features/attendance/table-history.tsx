@@ -1,4 +1,4 @@
-import { useAttendanceHistory } from "@/features/attendance/hooks/use-attendance";
+import { useAttendanceHistory } from "@/hooks/use-attendance";
 import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import {

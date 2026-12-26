@@ -19,8 +19,8 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { Edit, Plus } from "lucide-react";
-import { useUpdateAttendance } from "@/features/attendance/hooks/use-attendance";
-import { ManualAttendanceDialog } from "@/features/attendance/components/manual-input-dialog";
+import { useUpdateAttendance } from "@/hooks/use-attendance";
+import { ManualAttendanceDialog } from "@/features/attendance/manual-input-dialog";
 
 interface AdminAttendanceTableProps {
   attendances: AttendanceRecord[];

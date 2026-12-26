@@ -7,8 +7,8 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { LogoutAlertDialog } from "@/components/auth/logout-dialog";
-import { useUpdateProfile } from "@/features/auth/hooks/use-profile";
+import { LogoutAlertDialog } from "@/features/auth/logout-dialog";
+import { useUpdateProfile } from "@/hooks/use-profile";
 import { getUserData } from "@/lib/auth-utils";
 
 export default function CustomerAccountPage() {

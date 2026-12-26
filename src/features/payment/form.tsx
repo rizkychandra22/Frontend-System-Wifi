@@ -20,7 +20,7 @@ import type { User } from "@/lib/api/users";
 import type { WifiPackage } from "@/lib/api/wifi_package";
 import { Check, ChevronsUpDown } from "lucide-react";
 import { type FormEvent, useEffect, useState } from "react";
-import { useCustomerSubscription } from "@/features/subscriptions/hooks/use-subscriptions";
+import { useCustomerSubscription } from "@/hooks/use-subscriptions";
 
 export interface PaymentFormData {
   customer_id: string;

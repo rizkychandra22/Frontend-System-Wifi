@@ -40,9 +40,9 @@ import {
   Gift,
 } from "lucide-react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { LogoutAlertDialog } from "@/components/auth/logout-dialog";
+import { LogoutAlertDialog } from "@/features/auth/logout-dialog";
 import { getUserData } from "@/lib/auth-utils";
-import { useUpdateProfile, useUpdatePassword } from "@/features/auth/hooks/use-profile";
+import { useUpdateProfile, useUpdatePassword } from "@/hooks/use-profile";
 
 export function AppSidebar() {
   const location = useLocation();

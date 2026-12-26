@@ -13,7 +13,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
-import { usePaymentSubmissions, useReviewPaymentSubmission } from "@/features/payment/hooks/use-payments";
+import { usePaymentSubmissions, useReviewPaymentSubmission } from "@/hooks/use-payments";
 import { paymentApi, type PaymentSubmission } from "@/lib/api/payment";
 import { parseErrorMessage } from "@/lib/api-error";
 

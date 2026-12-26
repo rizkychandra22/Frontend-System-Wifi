@@ -1,8 +1,8 @@
 import { useState, type FormEvent } from "react";
 import { type Subscription } from "@/lib/api/subscription";
-import { useSubscriptionMutations } from "@/features/subscriptions/hooks/use-subscriptions";
-import { useUsers } from "@/features/user/hooks/use-users";
-import { useWifiPackages } from "@/features/wifi-package/hooks/use-wifi-packages";
+import { useSubscriptionMutations } from "@/hooks/use-subscriptions";
+import { useUsers } from "@/hooks/use-users";
+import { useWifiPackages } from "@/hooks/use-wifi-packages";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import {
   AlertDialog,

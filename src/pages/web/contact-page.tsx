@@ -15,8 +15,8 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { useTranslation } from "@/i18n";
-import { useAdminContact } from "@/features/user/hooks/use-users";
-import { useWifiPackages } from "@/features/wifi-package/hooks/use-wifi-packages";
+import { useAdminContact } from "@/hooks/use-users";
+import { useWifiPackages } from "@/hooks/use-wifi-packages";
 import { formatWifiPackages } from "@/components/common/wifi-package";
 
 export default function ContactPage() {

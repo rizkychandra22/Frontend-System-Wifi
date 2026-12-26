@@ -22,8 +22,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { CustomerPaymentMethods } from "@/features/dashboard/components/payment-methods";
-import { useCreatePaymentSubmission, useCurrentBill } from "@/features/payment/hooks/use-payments";
+import { CustomerPaymentMethods } from "@/features/dashboard/payment-methods";
+import { useCreatePaymentSubmission, useCurrentBill } from "@/hooks/use-payments";
 import { getUser } from "@/lib/auth-utils";
 import { toast } from "sonner";
 

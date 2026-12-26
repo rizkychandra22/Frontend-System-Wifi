@@ -5,7 +5,7 @@ import {
   useUpdateUser,
   useDeleteUser,
   useResetUserIP,
-} from "@/features/user/hooks/use-users";
+} from "@/hooks/use-users";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import {
   AlertDialog,

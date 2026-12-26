@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import type { Overtime } from "@/lib/api/overtime";
-import { useOvertimeMutations } from "@/features/overtime/hooks/use-overtimes";
-import { useUsers } from "@/features/user/hooks/use-users";
+import { useOvertimeMutations } from "@/hooks/use-overtimes";
+import { useUsers } from "@/hooks/use-users";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import {
   AlertDialog,

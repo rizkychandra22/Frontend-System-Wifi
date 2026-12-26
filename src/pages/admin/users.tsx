@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { type User } from "@/lib/api/users";
-import { useUsers } from "@/features/user/hooks/use-users";
+import { useUsers } from "@/hooks/use-users";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Plus, Search } from "lucide-react";
-import { UserTable } from "@/features/user/components/table";
-import { UserActions, type ActionState } from "@/features/user/components/actions";
+import { UserTable } from "@/features/user/table";
+import { UserActions, type ActionState } from "@/features/user/actions";
 
 export default function UsersPage() {
   const { users, errorMessage } = useUsers();

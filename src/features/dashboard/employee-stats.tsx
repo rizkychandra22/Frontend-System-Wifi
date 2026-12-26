@@ -3,7 +3,7 @@ import { Fingerprint, CalendarCheck, FileText } from "lucide-react";
 import {
   useTodayAttendance,
   useAttendanceHistory,
-} from "@/features/attendance/hooks/use-attendance";
+} from "@/hooks/use-attendance";
 
 export function EmployeeDashboardStats() {
   const { todayAttendance } = useTodayAttendance();

@@ -1,9 +1,9 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Users, Wifi, CreditCard, UserCheck } from "lucide-react";
-import { useUsers } from "@/features/user/hooks/use-users";
+import { useUsers } from "@/hooks/use-users";
 import { useEffect, useState } from "react";
 import { paymentApi, type Payment } from "@/lib/api/payment";
-import { useAllAttendance } from "@/features/attendance/hooks/use-attendance";
+import { useAllAttendance } from "@/hooks/use-attendance";
 
 export function AdminDashboardStats() {
   const { users, errorMessage } = useUsers();

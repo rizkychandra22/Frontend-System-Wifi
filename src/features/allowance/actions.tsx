@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import type { Allowance } from "@/lib/api/allowance";
-import { useAllowanceMutations } from "@/features/allowance/hooks/use-allowances";
-import { useUsers } from "@/features/user/hooks/use-users";
+import { useAllowanceMutations } from "@/hooks/use-allowances";
+import { useUsers } from "@/hooks/use-users";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import {
   AlertDialog,

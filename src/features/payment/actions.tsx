@@ -1,8 +1,8 @@
 import { useState, type FormEvent } from "react";
 import { type Payment } from "@/lib/api/payment";
-import { usePaymentMutations } from "@/features/payment/hooks/use-payments";
-import { useUsers } from "@/features/user/hooks/use-users";
-import { useWifiPackages } from "@/features/wifi-package/hooks/use-wifi-packages";
+import { usePaymentMutations } from "@/hooks/use-payments";
+import { useUsers } from "@/hooks/use-users";
+import { useWifiPackages } from "@/hooks/use-wifi-packages";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import {
   AlertDialog,

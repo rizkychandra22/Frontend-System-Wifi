@@ -1,4 +1,4 @@
-import { AttendanceRecord } from "@/features/attendance/components/record";
+import { AttendanceRecord } from "@/features/attendance/record";
 
 export default function AttendanceRecordPage() {
   return (

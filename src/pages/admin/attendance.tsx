@@ -1,16 +1,16 @@
 import { useState } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { AdminAttendanceTable } from "@/features/attendance/components/admin-table-history";
-import { useAllAttendance } from "@/features/attendance/hooks/use-attendance";
+import { AdminAttendanceTable } from "@/features/attendance/admin-table-history";
+import { useAllAttendance } from "@/hooks/use-attendance";
 
-import { useOvertimes } from "@/features/overtime/hooks/use-overtimes";
+import { useOvertimes } from "@/hooks/use-overtimes";
 import { Input } from "@/components/ui/input";
 import { Plus, Search } from "lucide-react";
-import { OvertimeTable } from "@/features/overtime/components/table";
+import { OvertimeTable } from "@/features/overtime/table";
 import {
   OvertimeActions,
   type ActionState as OvertimeActionState,
-} from "@/features/overtime/components/actions";
+} from "@/features/overtime/actions";
 import { Button as UIButton } from "@/components/ui/button";
 
 export default function AdminAttendancePage() {

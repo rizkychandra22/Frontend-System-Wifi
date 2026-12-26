@@ -5,7 +5,7 @@ import { Download, Loader2 } from "lucide-react";
 import { format } from "date-fns";
 import { toast } from "sonner";
 import type { Payment } from "@/lib/api/payment";
-import { generatePaymentPDF } from "../utils/generate-pdf";
+import { generatePaymentPDF } from "./utils/generate-pdf";
 
 interface PaymentDetailProps {
   payment: Payment | null;

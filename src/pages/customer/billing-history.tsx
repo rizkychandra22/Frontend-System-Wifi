@@ -2,10 +2,10 @@ import { useEffect, useState } from "react";
 import { getUser } from "@/lib/auth-utils";
 import { paymentApi, type Payment } from "@/lib/api/payment";
 import { parseErrorMessage, type ApiErrorResponse } from "@/lib/api-error";
-import { PaymentUserTable } from "@/features/payment/components/user/table";
-import { PaymentDetail } from "@/features/payment/components/detail";
+import { PaymentUserTable } from "@/features/payment/table";
+import { PaymentDetail } from "@/features/payment/detail";
 import { AxiosError } from "axios";
-import { CustomerPaymentSubmission } from "@/features/payment/components/customer-payment-submission";
+import { CustomerPaymentSubmission } from "@/features/payment/customer-payment-submission";
 
 export default function CustomerBillingHistoryPage() {
   const [payments, setPayments] = useState<Payment[]>([]);

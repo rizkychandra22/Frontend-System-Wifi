@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useAllPayments } from "@/features/payment/hooks/use-payments";
+import { useAllPayments } from "@/hooks/use-payments";
 import { getUserData } from "@/lib/auth-utils";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";

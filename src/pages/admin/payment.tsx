@@ -1,16 +1,16 @@
 import { useState } from "react";
-import { useAllPayments } from "@/features/payment/hooks/use-payments";
-import { useAllSubscriptions } from "@/features/subscriptions/hooks/use-subscriptions";
+import { useAllPayments } from "@/hooks/use-payments";
+import { useAllSubscriptions } from "@/hooks/use-subscriptions";
 import { Input } from "@/components/ui/input";
 import { Plus, Search } from "lucide-react";
-import { PaymentTable } from "@/features/payment/components/table";
-import { PaymentSubmissionTable } from "@/features/payment/components/submission-table";
-import { PaymentActions, type ActionState } from "@/features/payment/components/actions";
-import { SubscriptionTable } from "@/features/subscriptions/components/table";
+import { PaymentTable } from "@/features/payment/table";
+import { PaymentSubmissionTable } from "@/features/payment/submission-table";
+import { PaymentActions, type ActionState } from "@/features/payment/actions";
+import { SubscriptionTable } from "@/features/subscriptions/table";
 import {
   SubscriptionActions,
   type SubscriptionActionState,
-} from "@/features/subscriptions/components/actions";
+} from "@/features/subscriptions/actions";
 import { Button as UIButton } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 

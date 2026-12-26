@@ -18,8 +18,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { useCreateManualAttendance } from "@/features/attendance/hooks/use-attendance";
-import { useUsers } from "@/features/user/hooks/use-users";
+import { useCreateManualAttendance } from "@/hooks/use-attendance";
+import { useUsers } from "@/hooks/use-users";
 import type { CreateManualAttendanceInput } from "@/lib/api/attendance";
 
 interface ManualAttendanceFormData {

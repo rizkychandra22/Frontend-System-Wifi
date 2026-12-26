@@ -1,11 +1,11 @@
 import { useState } from "react";
-import { useAllowances } from "@/features/allowance/hooks/use-allowances";
-import { useUsers } from "@/features/user/hooks/use-users";
-import { AllowanceTable } from "@/features/allowance/components/table";
+import { useAllowances } from "@/hooks/use-allowances";
+import { useUsers } from "@/hooks/use-users";
+import { AllowanceTable } from "@/features/allowance/table";
 import {
   AllowanceActions,
   type AllowanceActionState,
-} from "@/features/allowance/components/actions";
+} from "@/features/allowance/actions";
 import { Input } from "@/components/ui/input";
 import {
   Select,

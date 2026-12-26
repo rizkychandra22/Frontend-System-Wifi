@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { useOvertimes } from "@/features/overtime/hooks/use-overtimes";
+import { useOvertimes } from "@/hooks/use-overtimes";
 import { Input } from "@/components/ui/input";
 import { Plus, Search } from "lucide-react";
-import { OvertimeTable } from "@/features/overtime/components/table";
-import { OvertimeActions, type ActionState } from "@/features/overtime/components/actions";
+import { OvertimeTable } from "@/features/overtime/table";
+import { OvertimeActions, type ActionState } from "@/features/overtime/actions";
 import { Button as UIButton } from "@/components/ui/button";
 
 export default function AdminOvertimePage() {

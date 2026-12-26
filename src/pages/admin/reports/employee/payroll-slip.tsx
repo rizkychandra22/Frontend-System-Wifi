@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { useAllAttendance, useAttendanceHistory } from "@/features/attendance/hooks/use-attendance";
-import { useOvertimes } from "@/features/overtime/hooks/use-overtimes";
-import { useAllowances } from "@/features/allowance/hooks/use-allowances";
+import { useAllAttendance, useAttendanceHistory } from "@/hooks/use-attendance";
+import { useOvertimes } from "@/hooks/use-overtimes";
+import { useAllowances } from "@/hooks/use-allowances";
 import { getUserData } from "@/lib/auth-utils";
 import { Button } from "@/components/ui/button";
 import {

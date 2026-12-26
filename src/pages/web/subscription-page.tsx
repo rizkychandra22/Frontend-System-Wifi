@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { useTranslation } from "@/i18n";
-import { useWifiPackages } from "@/features/wifi-package/hooks/use-wifi-packages";
+import { useWifiPackages } from "@/hooks/use-wifi-packages";
 import { formatWifiPackages } from "@/components/common/wifi-package";
 
 export default function SubscriptionPage() {

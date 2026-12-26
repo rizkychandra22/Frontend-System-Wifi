@@ -5,7 +5,7 @@ import { paymentApi, type Payment } from "@/lib/api/payment";
 import { type Subscription } from "@/lib/api/subscription";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Wifi, ReceiptText, CheckCircle2 } from "lucide-react";
-import { CustomerPaymentMethods } from "./components/payment-methods";
+import { CustomerPaymentMethods } from "./payment-methods";
 
 export function CustomerDashboardStats() {
   const [subscription, setSubscription] = useState<Subscription | null>(null);

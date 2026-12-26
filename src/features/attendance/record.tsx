@@ -7,7 +7,7 @@ import {
   useClockIn,
   useClockOut,
   useRequestIzin,
-} from "@/features/attendance/hooks/use-attendance";
+} from "@/hooks/use-attendance";
 import { MapPin, Clock, CalendarX2 } from "lucide-react";
 
 export function AttendanceRecord() {

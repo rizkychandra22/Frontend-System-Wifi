@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { useAllAttendance } from "@/features/attendance/hooks/use-attendance";
-import { useOvertimes } from "@/features/overtime/hooks/use-overtimes";
+import { useAllAttendance } from "@/hooks/use-attendance";
+import { useOvertimes } from "@/hooks/use-overtimes";
 import { getUserData } from "@/lib/auth-utils";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
