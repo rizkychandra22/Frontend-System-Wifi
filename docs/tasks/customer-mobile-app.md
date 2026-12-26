@@ -36,8 +36,9 @@ Menyediakan pengalaman PWA khusus customer yang berorientasi pada penggunaan pon
 
 ### 2. Layout PWA customer
 
-- [x] Atur shell customer tanpa sidebar melalui kondisi role pada `AppLayout` yang sudah ada.
-- [x] Gunakan `Header` yang sudah ada; untuk customer, tampilkan **Netverse** dan nama halaman aktif sebagai pengganti area tombol sidebar dan breadcrumb.
+- [x] Atur layout customer responsif melalui kondisi viewport di `AppLayout` yang sudah ada.
+- [x] Pada desktop, pertahankan layout customer yang memakai sidebar dan konten halaman.
+- [x] Pada mobile, gunakan `Header` yang sudah ada; tampilkan **Netverse** dan nama halaman aktif sebagai pengganti area tombol sidebar dan breadcrumb.
 - [x] Buat komponen navigasi generik `src/layouts/mobile-menu.tsx` yang memilih item menu berdasarkan role.
 - [x] Isi konfigurasi awal role customer dengan navigasi bawah tetap berisi empat menu:
   - [x] **Beranda** menuju dashboard customer.
@@ -50,14 +51,13 @@ Menyediakan pengalaman PWA khusus customer yang berorientasi pada penggunaan pon
 - [x] Terapkan safe area bawah perangkat iOS dan ukuran target sentuh yang nyaman.
 - [x] Sederhanakan header customer agar sesuai ruang layar ponsel.
 
-### 3. Pembatasan tampilan desktop customer
+### 3. Layout responsif customer
 
 - [x] Deteksi viewport desktop untuk role customer.
-- [x] Pada desktop, jangan render konten dan navigasi aplikasi customer.
-- [x] Tampilkan layar informasi bahwa aplikasi customer digunakan melalui ponsel; hindari halaman kosong.
-- [x] Pastikan pembatasan ini hanya mengatur presentasi frontend dan tidak menggantikan otorisasi backend.
-- [x] Pastikan tampilan desktop admin dan karyawan tidak berubah.
-- [x] Hapus item customer dari `AppSidebar`; sidebar tetap dipakai admin dan karyawan.
+- [x] Pertahankan sidebar dan konten aplikasi customer pada desktop.
+- [x] Pada mobile, sembunyikan sidebar dan gunakan navigasi bawah Beranda, Layanan, Pembayaran, dan Akun.
+- [x] Pastikan layout desktop admin dan karyawan tetap memakai sidebar yang sama.
+- [x] Pastikan perubahan navigasi hanya mengatur presentasi frontend dan tidak menggantikan otorisasi backend.
 
 ### 4. Beranda dan layanan
 
@@ -89,8 +89,8 @@ Menyediakan pengalaman PWA khusus customer yang berorientasi pada penggunaan pon
 
 - Customer dapat login memakai nomor telepon dan diarahkan ke beranda customer.
 - Admin dan karyawan masih dapat login melalui form yang sama sesuai aturan role dan memakai layout internal.
-- Customer melihat navigasi bawah Beranda, Layanan, Pembayaran, dan Akun; customer tidak melihat sidebar.
-- Pada viewport desktop, customer melihat layar informasi penggunaan ponsel tanpa konten aplikasi customer.
+- Pada mobile, customer melihat navigasi bawah Beranda, Layanan, Pembayaran, dan Akun tanpa sidebar.
+- Pada desktop, customer tetap dapat membuka aplikasi dengan sidebar dan konten halaman.
 - API langganan customer menggunakan endpoint yang benar dan kegagalannya tidak disamarkan sebagai empty state.
 - Customer dapat melihat paket/langganan, memulai atau membatalkan langganan, serta mengirim bukti pembayaran dalam jendela pembayaran yang ditetapkan backend.
 - PWA dapat ditambahkan ke home screen pada Android Chrome dan iOS Safari dengan branding Netverse Fiber.
@@ -100,7 +100,7 @@ Menyediakan pengalaman PWA khusus customer yang berorientasi pada penggunaan pon
 ## Urutan pengerjaan
 
 1. Selaraskan kontrak API dan route guard.
-2. Tambahkan kondisi customer pada `AppLayout` dan `Header` yang ada, lalu sediakan navigasi bawah generik.
+2. Pertahankan layout desktop customer dan aktifkan navigasi bawah generik hanya pada viewport mobile.
 3. Integrasikan halaman Beranda, Layanan, Pembayaran, dan Akun.
 4. Lengkapi manifest, ikon, service worker, dan fallback offline.
 5. Verifikasi pada viewport ponsel, desktop gate, Android PWA, dan iOS home screen.
