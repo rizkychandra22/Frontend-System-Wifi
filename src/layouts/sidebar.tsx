@@ -411,7 +411,7 @@ export function AppSidebar() {
                     >
                       <Link to="/dashboard/wifi-packages">
                         <Wifi className="w-[18px] h-[18px]" />
-                        <span className="text-[13px]">Paket WiFi</span>
+                        <span className="text-[13px]">Data Paket</span>
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
