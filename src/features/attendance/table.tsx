@@ -1,5 +1,6 @@
 import { type AttendanceRecord } from "@/lib/api/attendance";
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { ArrowUpDown, Edit, Plus } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import {
   Select,
@@ -12,13 +13,17 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import {
+  DataTable,
+  type DataTableColumn,
+  type DataTableColumnDef,
+} from "@/components/common/data-table";
+import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
-import { Edit, Plus } from "lucide-react";
 import { useAttendanceHistory, useUpdateAttendance } from "@/hooks/use-attendance";
 import { AttendanceInput } from "@/features/attendance/input";
 import { getUserData } from "@/lib/auth-utils";
@@ -91,6 +96,202 @@ export function AttendanceTable({ attendances }: AttendanceTableProps) {
     return true;
   });
 
+  const columns = useMemo<DataTableColumnDef<AttendanceRecord>[]>(
+    () => [
+      ...(isAdmin
+        ? [
+            {
+              id: "employee",
+              accessorFn: (record: AttendanceRecord) => record.user?.name || "Unknown",
+              header: ({ column }: { column: DataTableColumn<AttendanceRecord> }) => (
+                <Button
+                  variant="ghost"
+                  className="-ml-4 text-sm font-semibold text-muted-foreground hover:bg-transparent hover:text-primary"
+                  onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+                >
+                  Karyawan <ArrowUpDown className="ml-2 h-4 w-4" />
+                </Button>
+              ),
+              cell: ({ row }: { row: { original: AttendanceRecord } }) => (
+                <div className="whitespace-nowrap">
+                  <div className="text-sm font-medium text-foreground">
+                    {row.original.user?.name || "Unknown"}
+                  </div>
+                  <div className="text-xs text-muted-foreground">{row.original.user?.phone || "-"}</div>
+                </div>
+              ),
+            },
+          ]
+        : []),
+      {
+        accessorKey: "date",
+        header: ({ column }: { column: DataTableColumn<AttendanceRecord> }) => (
+          <Button
+            variant="ghost"
+            className="-ml-4 text-sm font-semibold text-muted-foreground hover:bg-transparent hover:text-primary"
+            onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+          >
+            Tanggal <ArrowUpDown className="ml-2 h-4 w-4" />
+          </Button>
+        ),
+        cell: ({ row }: { row: { original: AttendanceRecord } }) => (
+          <span className="whitespace-nowrap text-sm text-foreground">
+            {new Date(row.original.date).toLocaleDateString("id-ID", {
+              weekday: "long",
+              year: "numeric",
+              month: "long",
+              day: "numeric",
+            })}
+          </span>
+        ),
+      },
+      {
+        id: "clock_in",
+        accessorFn: (record: AttendanceRecord) => record.clock_in || "",
+        header: ({ column }: { column: DataTableColumn<AttendanceRecord> }) => (
+          <Button
+            variant="ghost"
+            className="-ml-4 text-sm font-semibold text-muted-foreground hover:bg-transparent hover:text-primary"
+            onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+          >
+            Absen Masuk <ArrowUpDown className="ml-2 h-4 w-4" />
+          </Button>
+        ),
+        cell: ({ row }: { row: { original: AttendanceRecord } }) => {
+          const record = row.original;
+          const time = record.clock_in
+            ? new Date(record.clock_in).toLocaleTimeString("id-ID", {
+                hour: "2-digit",
+                minute: "2-digit",
+              })
+            : null;
+          const value =
+            record.status === "Izin"
+              ? !time
+                ? "Fullday Permission"
+                : `Hadir (${time})`
+              : time
+                ? `Hadir (${time})`
+                : record.status === "Libur"
+                  ? "Tidak Ada Absen"
+                  : "-";
+          return <span className="whitespace-nowrap text-sm font-medium text-foreground">{value}</span>;
+        },
+      },
+      {
+        id: "clock_out",
+        accessorFn: (record: AttendanceRecord) => record.clock_out || "",
+        header: ({ column }: { column: DataTableColumn<AttendanceRecord> }) => (
+          <Button
+            variant="ghost"
+            className="-ml-4 text-sm font-semibold text-muted-foreground hover:bg-transparent hover:text-primary"
+            onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+          >
+            Absen Keluar <ArrowUpDown className="ml-2 h-4 w-4" />
+          </Button>
+        ),
+        cell: ({ row }: { row: { original: AttendanceRecord } }) => {
+          const record = row.original;
+          const time = record.clock_out
+            ? new Date(record.clock_out).toLocaleTimeString("id-ID", {
+                hour: "2-digit",
+                minute: "2-digit",
+              })
+            : null;
+          const value =
+            record.status === "Izin"
+              ? !record.clock_in
+                ? "Fullday Permission"
+                : "Halfday Permission"
+              : time
+                ? `Pulang (${time})`
+                : record.status === "Libur"
+                  ? "Tidak Ada Absen"
+                  : "-";
+          return <span className="whitespace-nowrap text-sm font-medium text-foreground">{value}</span>;
+        },
+      },
+      {
+        accessorKey: "grade",
+        header: ({ column }: { column: DataTableColumn<AttendanceRecord> }) => (
+          <Button
+            variant="ghost"
+            className="-ml-4 text-sm font-semibold text-muted-foreground hover:bg-transparent hover:text-primary"
+            onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+          >
+            Grade <ArrowUpDown className="ml-2 h-4 w-4" />
+          </Button>
+        ),
+        cell: ({ row }: { row: { original: AttendanceRecord } }) => (
+          <span
+            className={`whitespace-nowrap text-sm font-medium ${getGradeColor(row.original.grade)}`}
+          >
+            {row.original.grade || "-"}
+          </span>
+        ),
+      },
+      {
+        accessorKey: "notes",
+        header: ({ column }: { column: DataTableColumn<AttendanceRecord> }) => (
+          <Button
+            variant="ghost"
+            className="-ml-4 text-sm font-semibold text-muted-foreground hover:bg-transparent hover:text-primary"
+            onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+          >
+            Keterangan <ArrowUpDown className="ml-2 h-4 w-4" />
+          </Button>
+        ),
+        cell: ({ row }: { row: { original: AttendanceRecord } }) => (
+          <span className="text-sm text-foreground">{row.original.notes || "-"}</span>
+        ),
+      },
+      {
+        accessorKey: "status",
+        header: ({ column }: { column: DataTableColumn<AttendanceRecord> }) => (
+          <Button
+            variant="ghost"
+            className="-ml-4 text-sm font-semibold text-muted-foreground hover:bg-transparent hover:text-primary"
+            onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+          >
+            Status <ArrowUpDown className="ml-2 h-4 w-4" />
+          </Button>
+        ),
+        cell: ({ row }: { row: { original: AttendanceRecord } }) => (
+          <span
+            className={`inline-flex whitespace-nowrap rounded-full border px-2.5 py-1 text-xs font-semibold ${getStatusBadgeColor(row.original.status)}`}
+          >
+            {row.original.status}
+          </span>
+        ),
+      },
+      ...(isAdmin
+        ? [
+            {
+              id: "actions",
+              header: () => <div className="text-right text-sm font-semibold">Aksi</div>,
+              cell: ({ row }: { row: { original: AttendanceRecord } }) => (
+                <div className="flex justify-end">
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    className="h-8 w-8 text-blue-500 hover:bg-blue-50 hover:text-blue-600 dark:hover:bg-blue-950"
+                    onClick={() => handleOpenEdit(row.original)}
+                    title="Edit"
+                    aria-label={`Edit absensi ${row.original.user?.name || "karyawan"}`}
+                  >
+                    <Edit className="h-4 w-4" />
+                  </Button>
+                </div>
+              ),
+              enableSorting: false,
+            },
+          ]
+        : []),
+    ],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [],
+  );
+
   const getStatusBadgeColor = (rawStatus: string) => {
     const status = (rawStatus || "").trim().toLowerCase();
     switch (status) {
@@ -123,176 +324,77 @@ export function AttendanceTable({ attendances }: AttendanceTableProps) {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center justify-between">
-        <div className="grid grid-cols-2 sm:flex sm:flex-row gap-2 sm:gap-3 w-full sm:w-auto">
-          <div className="w-full sm:w-40">
-            <Select value={statusFilter} onValueChange={setStatusFilter}>
-              <SelectTrigger className="h-9 text-xs w-full">
-                <SelectValue placeholder="Semua Status" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="Semua Status">Semua Status</SelectItem>
-                <SelectItem value="Hadir">Hadir</SelectItem>
-                <SelectItem value="Izin">Izin</SelectItem>
-                <SelectItem value="Libur">Libur</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
+      <DataTable
+        columns={columns}
+        data={filteredAttendances}
+        showSearch={false}
+        mobileLayout="row"
+        paginationLabels={{ noResults: "Belum ada riwayat absen." }}
+        toolbarExtra={
+          <div className="flex w-full flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:gap-3">
+              <div className="w-full sm:w-40">
+                <Select value={statusFilter} onValueChange={setStatusFilter}>
+                  <SelectTrigger className="h-9 w-full text-xs">
+                    <SelectValue placeholder="Semua Status" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="Semua Status">Semua Status</SelectItem>
+                    <SelectItem value="Hadir">Hadir</SelectItem>
+                    <SelectItem value="Proses">Proses</SelectItem>
+                    <SelectItem value="Izin">Izin</SelectItem>
+                    <SelectItem value="Libur">Libur</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="w-full sm:w-40">
+                <Select value={gradeFilter} onValueChange={setGradeFilter}>
+                  <SelectTrigger className="h-9 w-full text-xs">
+                    <SelectValue placeholder="Semua Grade" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="Semua Grade">Semua Grade</SelectItem>
+                    <SelectItem value="Disiplin">Disiplin</SelectItem>
+                    <SelectItem value="Tepat Waktu">Tepat Waktu</SelectItem>
+                    <SelectItem value="Toleransi Terlambat">Toleransi Terlambat</SelectItem>
+                    <SelectItem value="Terlambat">Terlambat</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
 
-          <div className="w-full sm:w-40">
-            <Select value={gradeFilter} onValueChange={setGradeFilter}>
-              <SelectTrigger className="h-9 text-xs w-full">
-                <SelectValue placeholder="Semua Grade" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="Semua Grade">Semua Grade</SelectItem>
-                <SelectItem value="Disiplin">Disiplin</SelectItem>
-                <SelectItem value="Tepat Waktu">Tepat Waktu</SelectItem>
-                <SelectItem value="Toleransi Terlambat">Toleransi Terlambat</SelectItem>
-                <SelectItem value="Terlambat">Terlambat</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-        </div>
-
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto">
-          <div className="flex items-center gap-2 w-full sm:w-auto">
-            <Input
-              type="date"
-              value={startDate}
-              onChange={(e) => setStartDate(e.target.value)}
-              className="h-9 w-full sm:w-36 text-xs flex-1"
-            />
-            <span className="text-muted-foreground text-sm shrink-0">-</span>
-            <Input
-              type="date"
-              value={endDate}
-              onChange={(e) => setEndDate(e.target.value)}
-              className="h-9 w-full sm:w-36 text-xs flex-1"
-            />
-          </div>
-          {isAdmin && (
-            <Button
-              type="button"
-              size="sm"
-              onClick={() => setIsManualDialogOpen(true)}
-              className="h-9 w-full sm:w-auto shrink-0 rounded-lg text-xs font-medium shadow-sm"
-            >
-              <Plus className="mr-1.5 h-4 w-4" />
-              Input Absen
-            </Button>
-          )}
-        </div>
-      </div>
-
-      <div className="bg-card rounded-xl border overflow-hidden shadow-sm">
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm text-left">
-            <thead className="bg-muted/50 text-muted-foreground border-b">
-              <tr>
-                {isAdmin && <th className="px-4 py-2.5 font-medium text-sm">Karyawan</th>}
-                <th className="px-4 py-2.5 font-medium text-sm">Tanggal</th>
-                <th className="px-4 py-2.5 font-medium text-sm">Absen Masuk</th>
-                <th className="px-4 py-2.5 font-medium text-sm">Absen Keluar</th>
-                <th className="px-4 py-2.5 font-medium text-sm">Grade</th>
-                <th className="px-4 py-2.5 font-medium text-sm min-w-[250px]">Keterangan</th>
-                <th className="px-4 py-2.5 font-medium text-sm">Status</th>
-                {isAdmin && <th className="px-4 py-2.5 font-medium text-sm text-center">Aksi</th>}
-              </tr>
-            </thead>
-            <tbody>
-              {filteredAttendances.length === 0 ? (
-                <tr>
-                  <td
-                    colSpan={isAdmin ? 8 : 6}
-                    className="px-6 py-8 text-center text-muted-foreground"
-                  >
-                    Belum ada riwayat absen
-                  </td>
-                </tr>
-              ) : (
-                filteredAttendances.map((record) => (
-                  <tr key={record.id} className="border-b last:border-0 hover:bg-muted/30">
-                    {isAdmin && (
-                      <td className="px-6 py-4 whitespace-nowrap">
-                        <div className="font-medium text-foreground">
-                          {record.user?.name || "Unknown"}
-                        </div>
-                        <div className="text-xs text-muted-foreground">
-                          {record.user?.phone || "-"}
-                        </div>
-                      </td>
-                    )}
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      {new Date(record.date).toLocaleDateString("id-ID", {
-                        weekday: "long",
-                        year: "numeric",
-                        month: "long",
-                        day: "numeric",
-                      })}
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap font-medium">
-                      {record.status === "Izin"
-                        ? !record.clock_in
-                          ? "Fullday Permission"
-                          : `Hadir (${new Date(record.clock_in).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })})`
-                        : record.clock_in
-                          ? `Hadir (${new Date(record.clock_in).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })})`
-                          : record.status === "Libur"
-                            ? "Tidak Ada Absen"
-                            : "-"}
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap font-medium">
-                      {record.status === "Izin"
-                        ? !record.clock_in
-                          ? "Fullday Permission"
-                          : "Halfday Permission"
-                        : record.clock_out
-                          ? `Pulang (${new Date(record.clock_out).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })})`
-                          : record.status === "Libur"
-                            ? "Tidak Ada Absen"
-                            : "-"}
-                    </td>
-                    <td
-                      className={`px-6 py-4 whitespace-nowrap font-medium ${getGradeColor(record.grade)}`}
-                    >
-                      {record.grade || "-"}
-                    </td>
-                    <td className="px-6 py-4">
-                      {record.notes ? (
-                        <span className="text-muted-foreground">{record.notes}</span>
-                      ) : (
-                        "-"
-                      )}
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <span
-                        className={`px-2.5 py-1 rounded-full text-xs font-medium border ${getStatusBadgeColor(record.status)}`}
-                      >
-                        {record.status}
-                      </span>
-                    </td>
-                    {isAdmin && (
-                      <td className="px-6 py-4 whitespace-nowrap text-center">
-                        <Button
-                          variant="outline"
-                          size="icon"
-                          className="h-8 w-8 text-blue-500 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-950"
-                          onClick={() => handleOpenEdit(record)}
-                          title="Edit"
-                        >
-                          <Edit className="h-4 w-4" />
-                        </Button>
-                      </td>
-                    )}
-                  </tr>
-                ))
+            <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
+              <div className="flex w-full items-center gap-2 sm:w-auto">
+                <Input
+                  type="date"
+                  value={startDate}
+                  onChange={(event) => setStartDate(event.target.value)}
+                  aria-label="Tanggal mulai"
+                  className="h-9 min-w-0 flex-1 text-xs sm:w-36"
+                />
+                <Input
+                  type="date"
+                  value={endDate}
+                  onChange={(event) => setEndDate(event.target.value)}
+                  aria-label="Tanggal akhir"
+                  className="h-9 min-w-0 flex-1 text-xs sm:w-36"
+                />
+              </div>
+              {isAdmin && (
+                <Button
+                  type="button"
+                  size="sm"
+                  onClick={() => setIsManualDialogOpen(true)}
+                  className="h-9 w-full shrink-0 rounded-lg text-xs font-medium shadow-sm sm:w-auto"
+                >
+                  <Plus className="mr-1.5 h-4 w-4" />
+                  Input Absen
+                </Button>
               )}
-            </tbody>
-          </table>
-        </div>
-      </div>
-
+            </div>
+          </div>
+        }
+      />
       {isAdmin && (
         <>
           {/* Dialog Edit Jam Kehadiran */}
