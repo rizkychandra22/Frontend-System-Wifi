@@ -41,7 +41,7 @@ export interface UpdateProfileResponse {
 export const updateProfileApi = async (
   data: UpdateProfilePayload,
 ): Promise<UpdateProfileResponse> => {
-  const response = await apiClient.put<UpdateProfileResponse>("/auth/profile", data);
+  const response = await apiClient.put<UpdateProfileResponse>("/users/profile", data);
   return response.data;
 };
 
