@@ -1,4 +1,4 @@
-import { AttendanceHistoryTable } from "@/features/attendance/table-history";
+import { AttendanceTable } from "@/features/attendance/table";
 
 export default function AttendanceHistoryPage() {
   return (
@@ -12,7 +12,7 @@ export default function AttendanceHistoryPage() {
         </div>
       </div>
 
-      <AttendanceHistoryTable />
+      <AttendanceTable />
     </div>
   );
 }

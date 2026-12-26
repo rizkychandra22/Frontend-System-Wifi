@@ -23,11 +23,11 @@ import { useAttendanceHistory, useUpdateAttendance } from "@/hooks/use-attendanc
 import { ManualAttendanceDialog } from "@/features/attendance/manual-input-dialog";
 import { getUserData } from "@/lib/auth-utils";
 
-interface AttendanceHistoryTableProps {
+interface AttendanceTableProps {
   attendances?: AttendanceRecord[];
 }
 
-export function AttendanceHistoryTable({ attendances }: AttendanceHistoryTableProps) {
+export function AttendanceTable({ attendances }: AttendanceTableProps) {
   const role = getUserData()?.role?.toLowerCase();
   const isAdmin = role === "admin";
   const isEmployee = role === "employee";

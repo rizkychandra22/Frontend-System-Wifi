@@ -1,4 +1,4 @@
-import { AttendanceHistoryTable } from "@/features/attendance/table-history";
+import { AttendanceTable } from "@/features/attendance/table";
 import { useAllAttendance } from "@/hooks/use-attendance";
 
 export default function AdminAttendancePage() {
@@ -15,7 +15,7 @@ export default function AdminAttendancePage() {
         <div className="rounded-lg bg-destructive/10 p-4 text-destructive">{errorMessage}</div>
       )}
 
-      <AttendanceHistoryTable attendances={attendances} />
+      <AttendanceTable attendances={attendances} />
     </div>
   );
 }
