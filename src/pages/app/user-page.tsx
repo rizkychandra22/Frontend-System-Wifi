@@ -4,7 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { UserActions, type ActionState } from "@/features/user/actions";
-import { UserTable } from "@/features/user/table";
+import { EmployeeTable } from "@/features/user/employee-table";
+import { CustomerTable } from "@/features/user/customer-table";
 import { useUsers } from "@/hooks/use-users";
 import { getUserData } from "@/lib/auth-utils";
 import type { User } from "@/lib/api/users";
@@ -27,14 +28,23 @@ export default function UserPage() {
   const customers = filteredUsers.filter((user) => user.role === "customer");
   const employeeCustomers = filteredUsers.filter((user) => user.role === "customer");
 
-  const renderTable = (data: User[]) => (
-    <UserTable
-      users={data}
+  const renderEmployeeTable = () => (
+    <EmployeeTable
+      employees={employees}
       onView={(user) => setActionState({ type: "view", user })}
       onEdit={(user) => setActionState({ type: "edit", user })}
       onResetIP={(user) => setActionState({ type: "reset", user })}
       onDelete={(user) => setActionState({ type: "delete", user })}
-      isEmployeeView={!isAdmin}
+    />
+  );
+
+  const renderCustomerTable = (data: User[], employeeView = false) => (
+    <CustomerTable
+      customers={data}
+      onView={(user) => setActionState({ type: "view", user })}
+      onEdit={(user) => setActionState({ type: "edit", user })}
+      onDelete={(user) => setActionState({ type: "delete", user })}
+      isEmployeeView={employeeView}
     />
   );
 
@@ -104,14 +114,14 @@ export default function UserPage() {
       {isAdmin ? (
         <Tabs value={activeTab}>
           <TabsContent value="employee" className="mt-0">
-            {renderTable(employees)}
+            {renderEmployeeTable()}
           </TabsContent>
           <TabsContent value="customer" className="mt-0">
-            {renderTable(customers)}
+            {renderCustomerTable(customers)}
           </TabsContent>
         </Tabs>
       ) : (
-        renderTable(employeeCustomers)
+        renderCustomerTable(employeeCustomers, true)
       )}
 
       <UserActions
