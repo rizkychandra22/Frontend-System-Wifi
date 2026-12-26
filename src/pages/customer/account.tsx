@@ -1,5 +1,4 @@
 import { useState, type FormEvent } from "react";
-import { useNavigate } from "react-router-dom";
 import { LogOut, Pencil } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -8,11 +7,11 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { LogoutAlertDialog } from "@/components/auth/logout-dialog";
 import { useUpdateProfile } from "@/features/auth/hooks/use-profile";
-import { getUserData, removeToken } from "@/lib/auth-utils";
+import { getUserData } from "@/lib/auth-utils";
 
 export default function CustomerAccountPage() {
-  const navigate = useNavigate();
   const [user, setUser] = useState(getUserData());
   const [isEditOpen, setIsEditOpen] = useState(false);
   const [form, setForm] = useState({
@@ -28,11 +27,6 @@ export default function CustomerAccountPage() {
     .slice(0, 2)
     .map((part) => part[0]?.toUpperCase())
     .join("");
-
-  const handleLogout = () => {
-    removeToken();
-    navigate("/login", { replace: true });
-  };
 
   const handleEditOpen = (open: boolean) => {
     if (open) {
@@ -142,10 +136,12 @@ export default function CustomerAccountPage() {
         </DialogContent>
       </Dialog>
 
-      <Button type="button" variant="outline" className="h-11 w-full" onClick={handleLogout}>
-        <LogOut className="h-4 w-4" aria-hidden="true" />
-        Keluar dari akun
-      </Button>
+      <LogoutAlertDialog>
+        <Button type="button" variant="outline" className="h-11 w-full">
+          <LogOut className="h-4 w-4" aria-hidden="true" />
+          Keluar dari akun
+        </Button>
+      </LogoutAlertDialog>
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { toast } from "sonner";
 import {
   Dialog,
@@ -12,16 +12,6 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from "@/components/ui/alert-dialog";
 import {
   Sidebar,
   SidebarContent,
@@ -50,13 +40,13 @@ import {
   Gift,
 } from "lucide-react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { getUserData, removeToken } from "@/lib/auth-utils";
+import { LogoutAlertDialog } from "@/components/auth/logout-dialog";
+import { getUserData } from "@/lib/auth-utils";
 import { useUpdateProfile, useUpdatePassword } from "@/features/auth/hooks/use-profile";
 
 export function AppSidebar() {
   const location = useLocation();
   const url = location.pathname;
-  const navigate = useNavigate();
   const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
 
   const { updateProfile, isUpdating } = useUpdateProfile();
@@ -650,42 +640,15 @@ export function AppSidebar() {
                 </div>
               </DialogContent>
             </Dialog>
-            <AlertDialog>
-              <AlertDialogTrigger asChild>
-                <button
-                  className="p-1.5 rounded-lg text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
-                  aria-label="Keluar"
-                  title="Keluar"
-                >
-                  <LogOut className="w-[18px] h-[18px]" />
-                </button>
-              </AlertDialogTrigger>
-              <AlertDialogContent className="w-[90%] max-w-[360px] rounded-md p-6">
-                <AlertDialogHeader>
-                  <AlertDialogTitle className="text-center text-lg font-semibold">
-                    Keluar
-                  </AlertDialogTitle>
-                  <AlertDialogDescription className="text-center text-[15px] mt-2 mb-4 text-foreground/80">
-                    Apakah Anda yakin ingin keluar?
-                  </AlertDialogDescription>
-                </AlertDialogHeader>
-                <div className="flex flex-row justify-center gap-3 mt-2">
-                  <AlertDialogCancel className="w-24 mt-0 border border-border bg-background hover:bg-muted text-foreground rounded-lg h-8 text-[13px] font-medium">
-                    Batal
-                  </AlertDialogCancel>
-                  <AlertDialogAction
-                    onClick={(e: React.MouseEvent) => {
-                      e.preventDefault();
-                      removeToken();
-                      navigate("/login");
-                    }}
-                    className="w-24  h-8 text-[13px] font-medium rounded-lg"
-                  >
-                    Ya, Keluar
-                  </AlertDialogAction>
-                </div>
-              </AlertDialogContent>
-            </AlertDialog>
+            <LogoutAlertDialog>
+              <button
+                className="p-1.5 rounded-lg text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
+                aria-label="Keluar"
+                title="Keluar"
+              >
+                <LogOut className="w-[18px] h-[18px]" />
+              </button>
+            </LogoutAlertDialog>
           </div>
         </div>
       </SidebarFooter>
