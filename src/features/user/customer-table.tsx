@@ -30,10 +30,10 @@ export function CustomerTable({
         header: ({ column }: { column: DataTableColumn<User> }) => (
           <Button
             variant="ghost"
-            className="-ml-4 text-sm font-semibold hover:bg-transparent hover:text-primary"
+            className="-ml-4 text-sm font-semibold text-muted-foreground hover:bg-transparent hover:text-primary"
             onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
           >
-            Nama Pelanggan <ArrowUpDown className="ml-2 h-4 w-4" />
+            Nama <ArrowUpDown className="ml-2 h-4 w-4" />
           </Button>
         ),
         cell: ({ row }: { row: { original: User } }) => (
@@ -45,7 +45,7 @@ export function CustomerTable({
         header: ({ column }: { column: DataTableColumn<User> }) => (
           <Button
             variant="ghost"
-            className="-ml-4 text-sm font-semibold hover:bg-transparent hover:text-primary"
+            className="-ml-4 text-sm font-semibold text-muted-foreground hover:bg-transparent hover:text-primary"
             onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
           >
             No. Telp <ArrowUpDown className="ml-2 h-4 w-4" />
@@ -60,7 +60,7 @@ export function CustomerTable({
         header: ({ column }: { column: DataTableColumn<User> }) => (
           <Button
             variant="ghost"
-            className="-ml-4 text-sm font-semibold hover:bg-transparent hover:text-primary"
+            className="-ml-4 text-sm font-semibold text-muted-foreground hover:bg-transparent hover:text-primary"
             onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
           >
             Alamat <ArrowUpDown className="ml-2 h-4 w-4" />
@@ -81,7 +81,7 @@ export function CustomerTable({
               header: ({ column }: { column: DataTableColumn<User> }) => (
                 <Button
                   variant="ghost"
-                  className="-ml-4 text-sm font-semibold hover:bg-transparent hover:text-primary"
+                  className="-ml-4 text-sm font-semibold text-muted-foreground hover:bg-transparent hover:text-primary"
                   onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
                 >
                   Didaftarkan Oleh <ArrowUpDown className="ml-2 h-4 w-4" />
@@ -102,7 +102,7 @@ export function CustomerTable({
         : []),
       {
         id: "actions",
-        header: () => <div className="text-right text-sm">Aksi</div>,
+        header: () => <div className="text-right text-sm font-semibold">Aksi</div>,
         cell: ({ row }: { row: { original: User } }) => {
           const customer = row.original;
           return (

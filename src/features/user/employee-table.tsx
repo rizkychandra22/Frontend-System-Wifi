@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { ArrowUpDown, Edit, Eye, ShieldAlert, Trash2 } from "lucide-react";
+import { ArrowUpDown, Edit, Eye, Link2Off, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   DataTable,
@@ -30,10 +30,10 @@ export function EmployeeTable({
         header: ({ column }: { column: DataTableColumn<User> }) => (
           <Button
             variant="ghost"
-            className="-ml-4 text-sm font-semibold hover:bg-transparent hover:text-primary"
+            className="-ml-4 text-sm font-semibold text-muted-foreground hover:bg-transparent hover:text-primary"
             onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
           >
-            Nama Karyawan <ArrowUpDown className="ml-2 h-4 w-4" />
+            Nama <ArrowUpDown className="ml-2 h-4 w-4" />
           </Button>
         ),
         cell: ({ row }: { row: { original: User } }) => (
@@ -45,7 +45,7 @@ export function EmployeeTable({
         header: ({ column }: { column: DataTableColumn<User> }) => (
           <Button
             variant="ghost"
-            className="-ml-4 text-sm font-semibold hover:bg-transparent hover:text-primary"
+            className="-ml-4 text-sm font-semibold text-muted-foreground hover:bg-transparent hover:text-primary"
             onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
           >
             No. Telp <ArrowUpDown className="ml-2 h-4 w-4" />
@@ -61,7 +61,7 @@ export function EmployeeTable({
         header: ({ column }: { column: DataTableColumn<User> }) => (
           <Button
             variant="ghost"
-            className="-ml-4 text-sm font-semibold hover:bg-transparent hover:text-primary"
+            className="-ml-4 text-sm font-semibold text-muted-foreground hover:bg-transparent hover:text-primary"
             onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
           >
             Perangkat <ArrowUpDown className="ml-2 h-4 w-4" />
@@ -83,7 +83,7 @@ export function EmployeeTable({
         header: ({ column }: { column: DataTableColumn<User> }) => (
           <Button
             variant="ghost"
-            className="-ml-4 text-sm font-semibold hover:bg-transparent hover:text-primary"
+            className="-ml-4 text-sm font-semibold text-muted-foreground hover:bg-transparent hover:text-primary"
             onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
           >
             Alamat <ArrowUpDown className="ml-2 h-4 w-4" />
@@ -102,7 +102,7 @@ export function EmployeeTable({
         header: ({ column }: { column: DataTableColumn<User> }) => (
           <Button
             variant="ghost"
-            className="-ml-4 text-sm font-semibold hover:bg-transparent hover:text-primary"
+            className="-ml-4 text-sm font-semibold text-muted-foreground hover:bg-transparent hover:text-primary"
             onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
           >
             Didaftarkan Oleh <ArrowUpDown className="ml-2 h-4 w-4" />
@@ -121,7 +121,7 @@ export function EmployeeTable({
       },
       {
         id: "actions",
-        header: () => <div className="text-right text-sm">Aksi</div>,
+        header: () => <div className="text-right text-sm font-semibold">Aksi</div>,
         cell: ({ row }: { row: { original: User } }) => {
           const employee = row.original;
           return (
@@ -155,7 +155,7 @@ export function EmployeeTable({
                 aria-label={`Reset perangkat ${employee.name}`}
                 disabled={!employee.device_id}
               >
-                <ShieldAlert className="h-4 w-4" />
+                <Link2Off className="h-4 w-4" />
               </Button>
               <Button
                 variant="outline"

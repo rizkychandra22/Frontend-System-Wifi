@@ -77,13 +77,13 @@ export default function UserPage() {
                 value="employee"
                 className="rounded-none border-b-2 border-transparent px-1 pb-2.5 pt-1.5 text-[13px] font-medium text-muted-foreground shadow-none data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:shadow-none"
               >
-                Karyawan ({employees.length})
+                Karyawan
               </TabsTrigger>
               <TabsTrigger
                 value="customer"
                 className="rounded-none border-b-2 border-transparent px-1 pb-2.5 pt-1.5 text-[13px] font-medium text-muted-foreground shadow-none data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:shadow-none"
               >
-                Pelanggan ({customers.length})
+                Pelanggan
               </TabsTrigger>
             </TabsList>
           </Tabs>
