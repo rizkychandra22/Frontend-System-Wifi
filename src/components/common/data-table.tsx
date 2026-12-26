@@ -48,7 +48,7 @@ export function DataTableToolbar({
 
   return (
     <div
-      className={`flex ${mobileLayout === "row" ? "flex-row items-center flex-wrap sm:flex-nowrap" : "flex-col lg:flex-row items-stretch lg:items-center"} justify-between gap-3`}
+      className={`flex ${mobileLayout === "row" ? "flex-row items-center flex-wrap" : "flex-col lg:flex-row items-stretch lg:items-center"} justify-between gap-3`}
     >
       {showSearch && (
         <SearchKeyword
@@ -58,7 +58,7 @@ export function DataTableToolbar({
         />
       )}
       {toolbarExtra && (
-        <div className="flex w-full flex-row flex-wrap items-center gap-2 sm:flex-nowrap lg:w-auto">
+        <div className="flex w-full flex-row flex-wrap items-center justify-end gap-2 lg:w-auto">
           {toolbarExtra}
         </div>
       )}

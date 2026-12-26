@@ -22,7 +22,7 @@ export function SearchKeyword({
         value={value}
         onChange={(event) => onChange(event.target.value)}
         placeholder={placeholder}
-        className="h-8 rounded-md border-border/60 bg-muted/50 pl-9 pr-8 text-[13px] shadow-none transition-colors focus:bg-background"
+        className="h-9 rounded-md border-border/60 bg-muted/50 pl-9 pr-8 text-[13px] shadow-none transition-colors focus:bg-background"
         aria-label={placeholder}
       />
       {value && (

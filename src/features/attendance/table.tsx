@@ -12,6 +12,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { Separator } from "@/components/ui/separator";
 import {
   DataTable,
   type DataTableColumn,
@@ -41,7 +42,6 @@ export function AttendanceTable({ attendances }: AttendanceTableProps) {
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
   const [statusFilter, setStatusFilter] = useState("Semua Status");
-  const [gradeFilter, setGradeFilter] = useState("Semua Grade");
 
   // Edit Modal State
   const [editingRecord, setEditingRecord] = useState<AttendanceRecord | null>(null);
@@ -92,7 +92,6 @@ export function AttendanceTable({ attendances }: AttendanceTableProps) {
     if (startDate && record.date < startDate) return false;
     if (endDate && record.date > endDate) return false;
     if (statusFilter !== "Semua Status" && record.status !== statusFilter) return false;
-    if (gradeFilter !== "Semua Grade" && record.grade !== gradeFilter) return false;
     return true;
   });
 
@@ -102,7 +101,8 @@ export function AttendanceTable({ attendances }: AttendanceTableProps) {
         ? [
             {
               id: "employee",
-              accessorFn: (record: AttendanceRecord) => record.user?.name || "Unknown",
+              accessorFn: (record: AttendanceRecord) =>
+                `${record.user?.name || "Unknown"} ${record.user?.phone || ""}`,
               header: ({ column }: { column: DataTableColumn<AttendanceRecord> }) => (
                 <Button
                   variant="ghost"
@@ -324,74 +324,53 @@ export function AttendanceTable({ attendances }: AttendanceTableProps) {
 
   return (
     <div className="space-y-4">
+      <Separator className="bg-border/70" />
       <DataTable
         columns={columns}
         data={filteredAttendances}
-        showSearch={false}
+        showSearch
+        searchPlaceholder="Cari data absensi..."
         mobileLayout="row"
         paginationLabels={{ noResults: "Belum ada riwayat absen." }}
         toolbarExtra={
-          <div className="flex w-full flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:gap-3">
-              <div className="w-full sm:w-40">
-                <Select value={statusFilter} onValueChange={setStatusFilter}>
-                  <SelectTrigger className="h-9 w-full text-xs">
-                    <SelectValue placeholder="Semua Status" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="Semua Status">Semua Status</SelectItem>
-                    <SelectItem value="Hadir">Hadir</SelectItem>
-                    <SelectItem value="Proses">Proses</SelectItem>
-                    <SelectItem value="Izin">Izin</SelectItem>
-                    <SelectItem value="Libur">Libur</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-              <div className="w-full sm:w-40">
-                <Select value={gradeFilter} onValueChange={setGradeFilter}>
-                  <SelectTrigger className="h-9 w-full text-xs">
-                    <SelectValue placeholder="Semua Grade" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="Semua Grade">Semua Grade</SelectItem>
-                    <SelectItem value="Disiplin">Disiplin</SelectItem>
-                    <SelectItem value="Tepat Waktu">Tepat Waktu</SelectItem>
-                    <SelectItem value="Toleransi Terlambat">Toleransi Terlambat</SelectItem>
-                    <SelectItem value="Terlambat">Terlambat</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-            </div>
-
-            <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
-              <div className="flex w-full items-center gap-2 sm:w-auto">
-                <Input
-                  type="date"
-                  value={startDate}
-                  onChange={(event) => setStartDate(event.target.value)}
-                  aria-label="Tanggal mulai"
-                  className="h-9 min-w-0 flex-1 text-xs sm:w-36"
-                />
-                <Input
-                  type="date"
-                  value={endDate}
-                  onChange={(event) => setEndDate(event.target.value)}
-                  aria-label="Tanggal akhir"
-                  className="h-9 min-w-0 flex-1 text-xs sm:w-36"
-                />
-              </div>
-              {isAdmin && (
-                <Button
-                  type="button"
-                  size="sm"
-                  onClick={() => setIsManualDialogOpen(true)}
-                  className="h-9 w-full shrink-0 rounded-lg text-xs font-medium shadow-sm sm:w-auto"
-                >
-                  <Plus className="mr-1.5 h-4 w-4" />
-                  Input Absen
-                </Button>
-              )}
-            </div>
+          <div className="ml-auto grid w-full grid-cols-2 gap-3 lg:flex lg:w-auto lg:items-center">
+            <Select value={statusFilter} onValueChange={setStatusFilter}>
+              <SelectTrigger className="col-span-2 h-9 w-full min-w-0 text-xs lg:col-span-1 lg:w-40">
+                <SelectValue placeholder="Semua Status" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="Semua Status">Semua Status</SelectItem>
+                <SelectItem value="Hadir">Hadir</SelectItem>
+                <SelectItem value="Proses">Proses</SelectItem>
+                <SelectItem value="Izin">Izin</SelectItem>
+                <SelectItem value="Libur">Libur</SelectItem>
+              </SelectContent>
+            </Select>
+            <Input
+              type="date"
+              value={startDate}
+              onChange={(event) => setStartDate(event.target.value)}
+              aria-label="Tanggal mulai"
+              className="h-9 w-full min-w-0 text-xs lg:w-36"
+            />
+            <Input
+              type="date"
+              value={endDate}
+              onChange={(event) => setEndDate(event.target.value)}
+              aria-label="Tanggal akhir"
+              className="h-9 w-full min-w-0 text-xs lg:w-36"
+            />
+            {isAdmin && (
+              <Button
+                type="button"
+                size="sm"
+                onClick={() => setIsManualDialogOpen(true)}
+                className="col-span-2 h-9 w-full rounded-md text-xs font-medium shadow-sm lg:col-span-1 lg:w-40"
+              >
+                <Plus className="mr-1.5 h-4 w-4" />
+                Input Absen
+              </Button>
+            )}
           </div>
         }
       />
