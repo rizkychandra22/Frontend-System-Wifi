@@ -16,7 +16,7 @@ const ActivityPage = lazy(() => import("@/pages/web/activity-page"));
 const ContactPage = lazy(() => import("@/pages/web/contact-page"));
 const LoginPage = lazy(() => import("@/pages/app/auth/login"));
 const DashboardPage = lazy(() => import("@/pages/app/dashboard"));
-const UsersPage = lazy(() => import("@/pages/admin/users"));
+const UserPage = lazy(() => import("@/pages/app/user-page"));
 const WifiPackagesPage = lazy(() => import("@/pages/admin/wifi-package"));
 const PaymentsPage = lazy(() => import("@/pages/admin/payment"));
 const AttendancePage = lazy(() => import("@/pages/app/attendance-page"));
@@ -25,7 +25,6 @@ const AllowancePage = lazy(() => import("@/pages/app/allowance-page"));
 const PayrollSlipPage = lazy(() => import("@/pages/admin/reports/employee/payroll-slip"));
 const PaymentsReportPage = lazy(() => import("@/pages/admin/reports/payment"));
 const AdminAttendanceReportPage = lazy(() => import("@/pages/admin/reports/attendance"));
-const EmployeeCustomersPage = lazy(() => import("@/pages/employee/customers"));
 const CustomerSubscriptionsPage = lazy(() => import("@/pages/customer/subscriptions"));
 const CustomerBillingHistoryPage = lazy(() => import("@/pages/customer/billing-history"));
 const CustomerAccountPage = lazy(() => import("@/pages/customer/account"));
@@ -86,7 +85,7 @@ function App() {
 
             {/* Admin Routes */}
             <Route element={<ProtectedRouteGroup allowedRoles={["admin"]} />}>
-              <Route path="/dashboard/users" element={<UsersPage />} />
+              <Route path="/dashboard/users" element={<UserPage />} />
               <Route path="/dashboard/wifi-packages" element={<WifiPackagesPage />} />
               <Route path="/dashboard/payments" element={<PaymentsPage />} />
               <Route path="/dashboard/attendance" element={<AttendancePage />} />
@@ -105,7 +104,7 @@ function App() {
                 element={<Navigate to="/attendance/record" replace />}
               />
               <Route path="/employee/payments" element={<PaymentsPage />} />
-              <Route path="/employee/add-customers" element={<EmployeeCustomersPage />} />
+              <Route path="/employee/add-customers" element={<UserPage />} />
               <Route path="/employee/overtime" element={<OvertimePage />} />
               <Route path="/employee/allowances" element={<AllowancePage />} />
               <Route path="/employee/payroll-slip" element={<PayrollSlipPage />} />

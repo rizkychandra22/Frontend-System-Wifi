@@ -35,7 +35,6 @@ export default function AttendancePage() {
       <AttendanceRecord />
 
       <section className="space-y-4">
-        <h3 className="text-lg font-semibold tracking-tight">Riwayat Kehadiran</h3>
         <AttendanceTable />
       </section>
     </div>

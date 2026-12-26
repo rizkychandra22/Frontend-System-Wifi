@@ -43,7 +43,10 @@ export function UserTable({
         <TableBody>
           {users.length === 0 ? (
             <TableRow>
-              <TableCell colSpan={6} className="text-center py-6 text-muted-foreground">
+              <TableCell
+                colSpan={isEmployeeView ? 4 : 6}
+                className="text-center py-6 text-muted-foreground"
+              >
                 Tidak ada data pengguna.
               </TableCell>
             </TableRow>
