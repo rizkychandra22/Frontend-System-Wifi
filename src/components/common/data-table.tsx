@@ -112,7 +112,7 @@ export function DataTable<TData extends RowData>({
         showSearch={showSearch}
       />
 
-      <div className="overflow-hidden rounded-lg border bg-card shadow-sm">
+      <div className="overflow-hidden rounded-md border bg-card shadow-sm">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
