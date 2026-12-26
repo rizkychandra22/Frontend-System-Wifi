@@ -4,7 +4,8 @@ import { customerApi } from "@/lib/api/customer";
 import { wifiPackageApi, type WifiPackage } from "@/lib/api/wifi_package";
 import { type Subscription } from "@/lib/api/subscription";
 import { parseErrorMessage, type ApiErrorResponse } from "@/lib/api-error";
-import { CustomerSubscriptions } from "@/features/subscription/customer-subscriptions";
+import { SubscriptionActive } from "@/features/subscription/subscription-active";
+import { PackageCards } from "@/features/package/card";
 import { AxiosError } from "axios";
 
 export default function SubscriptionPage() {
@@ -50,7 +51,13 @@ export default function SubscriptionPage() {
       {error ? (
         <div className="bg-destructive/10 text-destructive p-4 rounded-lg">{error}</div>
       ) : (
-        <CustomerSubscriptions subscription={subscription} availablePackages={availablePackages} />
+        <>
+          <SubscriptionActive subscription={subscription} />
+          <PackageCards
+            packages={availablePackages}
+            activePackageId={subscription?.wifi_package_id}
+          />
+        </>
       )}
     </div>
   );

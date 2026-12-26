@@ -1,23 +1,16 @@
 import { Wifi, CalendarDays, CheckCircle2 } from "lucide-react";
-import { type WifiPackage } from "@/lib/api/wifi_package";
 import { type Subscription } from "@/lib/api/subscription";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { useAdminContact } from "@/hooks/use-users";
-import { formatWifiPackages } from "@/features/package/wifi";
 import { Button } from "@/components/ui/button";
 
-interface CustomerSubscriptionsProps {
+interface SubscriptionActiveProps {
   subscription: Subscription | null;
-  availablePackages: WifiPackage[];
 }
 
-export function CustomerSubscriptions({
-  subscription,
-  availablePackages,
-}: CustomerSubscriptionsProps) {
+export function SubscriptionActive({ subscription }: SubscriptionActiveProps) {
   const { data: adminContact } = useAdminContact();
 
-  let waNumber = "6281234567890"; // Fallback
+  let waNumber = "6285155010482"; // Fallback
   if (adminContact?.phone) {
     waNumber = adminContact.phone;
     if (waNumber.startsWith("0")) {
@@ -26,12 +19,6 @@ export function CustomerSubscriptions({
   }
 
   const waLink = `https://wa.me/${waNumber}?text=${encodeURIComponent("Halo Admin, saya tertarik untuk berlangganan/mengubah paket WiFi.")}`;
-
-  const rawDisplayedPackages = subscription
-    ? availablePackages.filter((pkg) => pkg.id !== subscription.wifi_package_id)
-    : availablePackages;
-
-  const displayedPackages = formatWifiPackages(rawDisplayedPackages);
 
   return (
     <>
@@ -107,7 +94,7 @@ export function CustomerSubscriptions({
             Anda Belum Berlangganan
           </h3>
           <p className="text-blue-700 dark:text-blue-300 mt-1 mb-4">
-            Pilih salah satu paket di bawah ini dan hubungi admin kami untuk mulai berlangganan.
+            Hubungi admin kami untuk memilih paket dan mulai berlangganan.
           </p>
           <Button asChild size="sm">
             <a href={waLink} target="_blank" rel="noopener noreferrer">
@@ -117,44 +104,6 @@ export function CustomerSubscriptions({
         </div>
       )}
 
-      <div className="space-y-4 pt-4">
-        <h2 className="text-lg font-semibold border-b pb-2">Pilihan Paket Tersedia</h2>
-        {displayedPackages.length === 0 ? (
-          <p className="text-muted-foreground text-center py-8 border border-dashed rounded-xl">
-            Belum ada paket lain yang tersedia saat ini.
-          </p>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {displayedPackages.map((pkg) => (
-              <Card
-                key={pkg.id}
-                className="relative overflow-hidden hover:border-primary/50 transition-colors border-t-4 border-t-primary"
-              >
-                <CardHeader className="pb-4">
-                  <CardTitle className="text-xl">{pkg.name}</CardTitle>
-                  <CardDescription>{pkg.desc}</CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                  <div className="text-3xl font-bold">
-                    {pkg.price}
-                    <span className="text-lg font-normal text-muted-foreground ml-1">
-                      {pkg.period}
-                    </span>
-                  </div>
-                  <ul className="space-y-3 text-sm text-muted-foreground">
-                    {pkg.features.map((feature, idx) => (
-                      <li key={idx} className="flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-green-500 flex-shrink-0" />
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        )}
-      </div>
     </>
   );
 }
