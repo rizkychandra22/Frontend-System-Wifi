@@ -17,7 +17,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useTranslation } from "@/i18n";
 import { useAdminContact } from "@/hooks/use-users";
 import { useWifiPackages } from "@/hooks/use-wifi-packages";
-import { formatWifiPackages } from "@/features/wifi-package/wifi-package";
+import { formatWifiPackages } from "@/features/package/wifi";
 
 export default function ContactPage() {
   const { t } = useTranslation("ContactPage");

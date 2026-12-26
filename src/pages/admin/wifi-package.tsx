@@ -3,8 +3,8 @@ import { useWifiPackages } from "@/hooks/use-wifi-packages";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Plus, Search } from "lucide-react";
-import { WifiPackageTable } from "@/features/wifi-package/table";
-import { WifiPackageActions, type ActionState } from "@/features/wifi-package/actions";
+import { WifiPackageTable } from "@/features/package/table";
+import { WifiPackageActions, type ActionState } from "@/features/package/actions";
 
 export default function WifiPackagesPage() {
   const {
