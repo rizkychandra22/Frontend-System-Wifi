@@ -5,7 +5,7 @@ import { AppSidebar } from "./sidebar";
 import { Header } from "./header";
 import { ThemeProvider } from "@/components/common/tema-ui";
 import { getUserData, isAuthenticated } from "@/lib/auth-utils";
-import { useSessionTimeout } from "@/features/auth/session-timeout-tracker";
+import { useSessionTimeout } from "@/features/auth/session-timeout";
 import { MobileMenu } from "./mobile-menu";
 
 export function AppLayout() {
