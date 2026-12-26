@@ -22,7 +22,7 @@ const PaymentsPage = lazy(() => import("@/pages/admin/payment"));
 const AttendancePage = lazy(() => import("@/pages/app/attendance-page"));
 const OvertimePage = lazy(() => import("@/pages/app/overtime-page"));
 const AllowancePage = lazy(() => import("@/pages/app/allowance-page"));
-const PayrollSlipPage = lazy(() => import("@/pages/admin/reports/employee/payroll-slip"));
+const PayrollPage = lazy(() => import("@/pages/app/payroll-page"));
 const PaymentsReportPage = lazy(() => import("@/pages/admin/reports/payment"));
 const AdminAttendanceReportPage = lazy(() => import("@/pages/admin/reports/attendance"));
 const CustomerSubscriptionsPage = lazy(() => import("@/pages/customer/subscriptions"));
@@ -91,7 +91,7 @@ function App() {
               <Route path="/dashboard/attendance" element={<AttendancePage />} />
               <Route path="/dashboard/overtime" element={<OvertimePage />} />
               <Route path="/dashboard/allowances" element={<AllowancePage />} />
-              <Route path="/dashboard/payroll-slip" element={<PayrollSlipPage />} />
+              <Route path="/dashboard/payroll-slip" element={<PayrollPage />} />
               <Route path="/dashboard/payments/report" element={<PaymentsReportPage />} />
               <Route path="/dashboard/attendance/report" element={<AdminAttendanceReportPage />} />
             </Route>
@@ -107,7 +107,7 @@ function App() {
               <Route path="/employee/add-customers" element={<UserPage />} />
               <Route path="/employee/overtime" element={<OvertimePage />} />
               <Route path="/employee/allowances" element={<AllowancePage />} />
-              <Route path="/employee/payroll-slip" element={<PayrollSlipPage />} />
+              <Route path="/employee/payroll-slip" element={<PayrollPage />} />
             </Route>
 
             {/* Customer Routes */}

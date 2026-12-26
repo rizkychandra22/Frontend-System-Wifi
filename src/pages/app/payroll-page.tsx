@@ -55,7 +55,7 @@ interface PayrollSlipData {
   halfdayPermissions: string[];
 }
 
-export default function PayrollSlipPage() {
+export default function PayrollPage() {
   const currentUser = getUserData();
   const isAdmin = currentUser?.role === "admin";
 
