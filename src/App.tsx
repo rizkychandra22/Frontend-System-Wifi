@@ -27,7 +27,7 @@ const PaymentsReportPage = lazy(() => import("@/pages/admin/reports/payment"));
 const AdminAttendanceReportPage = lazy(() => import("@/pages/admin/reports/attendance"));
 const CustomerSubscriptionsPage = lazy(() => import("@/pages/customer/subscriptions"));
 const CustomerBillingHistoryPage = lazy(() => import("@/pages/customer/billing-history"));
-const CustomerAccountPage = lazy(() => import("@/pages/customer/account"));
+const CustomerAccountPage = lazy(() => import("@/pages/app/mobile/account"));
 
 // Protected Route Guard
 const ProtectedRouteGroup = ({ allowedRoles }: { allowedRoles: string[] }) => {
